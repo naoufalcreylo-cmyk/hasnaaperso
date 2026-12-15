@@ -1,84 +1,97 @@
-import { picture, ext, nextChapter } from '../../layout.mjs';
-import { medias } from '../../data.mjs';
+import { picture, ext, continueTo, igTile } from '../../layout.mjs';
+import { medias, igById, igProfile } from '../../data.mjs';
 
-const tile = (m) => `<div class="media-tile media-tile--${m.type === 'Podcast' ? 'wine' : m.type === 'Vidéo' ? 'ink' : 'bronze'}" aria-hidden="true">
-  <span class="media-tile__type">${m.type}</span>
-  <span class="media-tile__outlet">${m.outlet.split(' — ')[0]}</span>
-</div>`;
+const thumbs = {
+  'cv-ep93': { name: 'lavieeco-cv-ep93', widths: [800], ratio: [1600, 900], alt: '' },
+  'challenge-2021': { name: 'hasnaa-portrait', widths: [400], ratio: [400, 551], alt: '' },
+};
+const typeThumb = { 'lodj-2024': 'Le Rein du cœur', 'medi1-2022': 'Femmes d’aujourd’hui', 'khmissa-2022': 'Khmissa &amp; Khmiss' };
+const filterOf = (m) => (m.type === 'Vidéo' ? 'video' : m.type === 'Podcast' ? 'podcast' : 'presse');
 
 export default {
   path: '/medias',
   nav: 'medias',
-  header: 'light',
-  title: 'Médias et prises de parole — Hasnaa Idrissi Kabbaj',
+  title: 'Médias — interviews, podcast et portraits de Hasnaa Idrissi Kabbaj',
   description:
-    'Interviews, podcast, portraits et articles consacrés à Hasnaa Idrissi Kabbaj : La Vie éco, Medi1, Challenge, L’ODJ, Le Matin.',
+    'Interviews, podcast, portraits et vidéos consacrés à Hasnaa Idrissi Kabbaj : La Vie éco, Medi1, Challenge, Le Matin, L’ODJ, et ses vidéos BINATNA Talk.',
 
   body: (t) => {
-    const [une, ...autres] = medias;
+    const talks = [igById['DgqMEycORxL'], igById['DgS3GWwx5Dc']];
     return `
-<section class="page-open page-open--plain" aria-labelledby="page-title">
-  <div class="wrap grid12">
-    <div class="page-open__text page-open__text--wide">
-      <p class="chapter-num"><span class="sign" aria-hidden="true"></span>Chapitre 05</p>
-      <h1 class="page-title" id="page-title">Médias et prises de parole</h1>
-      <p class="page-lede">Une série vidéo, un podcast, des portraits et des articles&nbsp;: ce que les médias marocains ont retenu de son parcours, de 2021 à aujourd’hui.</p>
+<section class="opening" aria-labelledby="page-title">
+  <div class="wrap opening__grid opening__grid--split">
+    <div>
+      <p class="eyebrow">Médias et prises de parole</p>
+      <h1 class="display" id="page-title">Ce qu’ils ont raconté, <em>ce qu’elle a dit</em></h1>
     </div>
+    <p class="lede">Portraits dans la presse, podcast, série vidéo et rencontres. Chaque entrée renvoie à sa source d’origine.</p>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="h-une">
+<section class="section section--tight" aria-labelledby="h-list" style="padding-top:0">
   <div class="wrap">
-    <h2 class="sr-only" id="h-une">À la une</h2>
-    <article class="feature feature--page">
-      <a class="feature__media" href="${une.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        ${picture({ name: 'lavieeco-cv-ep93', widths: [800, 1600], alt: '', sizes: '(min-width: 900px) 62vw, 100vw', ratio: [1600, 900], className: 'reveal-img' })}
-      </a>
-      <div class="feature__text">
-        <p class="kicker">À la une · ${une.type} · <time datetime="${une.date}">${une.dateLabel}</time></p>
-        <h3 class="h2">${une.title}</h3>
-        <p class="feature__outlet">${une.outlet}</p>
-        <p>${une.summary}</p>
-        ${ext(une.url, `${une.action} sur ${une.outlet}`, 'btn btn--ink')}
-        <p class="credit credit--dark">Visuel : La Vie éco</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="h-all">
-  <div class="wrap">
-    <h2 class="h2 reveal" id="h-all">Toutes les apparitions</h2>
-    <ul class="media-cards">
-      ${autres
-        .map(
-          (m) => `<li class="media-card">
-        ${tile(m)}
-        <div class="media-card__body">
-          <p class="kicker">${m.format} · <time datetime="${m.date}">${m.dateLabel}</time></p>
-          <h3 class="media-card__title">${m.title}</h3>
-          <p class="media-card__outlet">${m.outlet}</p>
-          <p>${m.summary}</p>
-          ${ext(m.url, `${m.action}<span class="sr-only"> : ${m.title}</span>`, 'link')}
-        </div>
-      </li>`
-        )
+    <h2 class="sr-only" id="h-list">Toutes les parutions</h2>
+    <div class="filters" role="group" aria-label="Filtrer par format" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" data-filter="video" aria-pressed="false">Vidéo</button>
+      <button type="button" data-filter="podcast" aria-pressed="false">Podcast</button>
+      <button type="button" data-filter="presse" aria-pressed="false">Presse</button>
+    </div>
+    <ul class="press-list press-list--thumbs" id="press-list">
+      ${medias
+        .map((m) => {
+          const th = thumbs[m.id];
+          const thumb = th
+            ? `<span class="press-item__thumb" aria-hidden="true">${picture({ ...th, sizes: '128px', alt: '' })}</span>`
+            : `<span class="press-item__thumb press-item__thumb--type" aria-hidden="true">${typeThumb[m.id] || m.outlet}</span>`;
+          return `<li class="press-item" data-type="${filterOf(m)}">
+        ${thumb}
+        <div><p class="press-item__outlet">${m.outlet}</p><p class="press-item__meta">${m.format} · <time datetime="${m.date}">${m.dateLabel}</time></p></div>
+        <div><p class="press-item__title">${m.title}</p><p class="press-item__meta">${m.summary}</p></div>
+        ${ext(m.url, `${m.action}<span class="sr-only"> : ${m.title}</span>`, 'link--arrow press-item__cta')}
+      </li>`;
+        })
         .join('')}
     </ul>
+    <p class="filters-status sr-only" role="status" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="section section--ink" aria-labelledby="h-inv">
-  <div class="wrap grid12">
-    <h2 class="h2 invite__title reveal" id="h-inv">Inviter Hasnaa</h2>
-    <div class="invite__body">
-      <p>Pour une interview, un podcast, une table ronde ou une conférence sur l’entrepreneuriat, le parcours des femmes cheffes d’entreprise ou le don d’organes.</p>
-      <a class="btn btn--light" href="/contact">Faire une demande</a>
+<section class="section bg-cream" id="binatna" aria-labelledby="h-talk">
+  <div class="wrap talk">
+    <div>
+      <p class="eyebrow">Sa propre voix</p>
+      <h2 class="h2 mt-1 reveal" id="h-talk">BINATNA <em>Talk</em></h2>
+      <p class="lede mt-2">«&nbsp;Binatna&nbsp;», c’est «&nbsp;entre nous&nbsp;» en darija. Sur son compte Instagram, Hasnaa Idrissi Kabbaj publie de courtes vidéos sous ce titre&nbsp;: des réflexions sur l’organisation, les priorités et le soin de soi.</p>
+      <ul class="press-list mt-3">
+        ${talks
+          .map(
+            (p) => `<li class="press-item" style="grid-template-columns:1fr">
+          <p class="press-item__meta"><time datetime="${p.date}">${p.dateLabel}</time></p>
+          <p class="press-item__title">${p.summary}</p>
+          ${ext(p.url, 'Voir la vidéo', 'link--arrow press-item__cta')}
+        </li>`
+          )
+          .join('')}
+      </ul>
+    </div>
+    <div class="talk__tiles">
+      ${talks.map((p) => igTile(p, { sizes: '(min-width: 900px) 20vw, 45vw' })).join('')}
     </div>
   </div>
 </section>
 
-${nextChapter(t, { href: '/actualites', num: '06', label: 'Actualités', text: 'Les dernières parutions et rencontres.' })}
+<section class="section section--tight" aria-labelledby="h-press-kit">
+  <div class="wrap cause__grid">
+    <div>
+      <h2 class="h3" id="h-press-kit">Journalistes et organisateurs</h2>
+      <p class="mt-1 prose">Pour une interview, un portrait ou une participation à un événement, écrivez à Hasnaa en précisant votre média, le format et vos dates. Ses publications récentes sont visibles sur ${ext(igProfile, 'Instagram', 'link')}.</p>
+    </div>
+    <div style="align-self:end"><a class="btn btn--red" href="/contact">Faire une demande</a></div>
+  </div>
+</section>
+
+${continueTo(t, { href: '/actualites', label: 'Actualités', text: 'Le carnet des dernières semaines, publication par publication.', tone: 'cream' })}
 `;
   },
 };

@@ -1,21 +1,21 @@
 import { ext } from '../../layout.mjs';
-import { sources } from '../../data.mjs';
+import { sources, igProfile } from '../../data.mjs';
 
 export default {
   path: '/mentions-legales',
   nav: 'legal',
-  header: 'light',
   title: 'Mentions légales et données personnelles — Hasnaa Idrissi Kabbaj',
   description: 'Éditrice, hébergement, crédits photographiques et traitement des données personnelles du site de Hasnaa Idrissi Kabbaj.',
 
   body: (t, { config }) => `
-<section class="page-open page-open--plain page-open--short" aria-labelledby="page-title">
+<section class="opening" aria-labelledby="page-title">
   <div class="wrap">
-    <h1 class="page-title page-title--sm" id="page-title">Mentions légales</h1>
+    <p class="eyebrow">Informations</p>
+    <h1 class="display" id="page-title">Mentions <em>légales</em></h1>
   </div>
 </section>
 
-<section class="section section--tight legal">
+<section class="section section--tight legal" style="padding-top:0">
   <div class="wrap prose">
     <h2 class="h3">Éditrice du site</h2>
     <p>Ce site est le site personnel de Hasnaa Idrissi Kabbaj, Casablanca, Maroc. Pour toute question relative au site&nbsp;: <a class="link" href="/contact">page Contact</a>.</p>
@@ -26,9 +26,10 @@ export default {
     <h2 class="h3">Propriété intellectuelle</h2>
     <p>Les textes de ce site sont protégés par le droit d’auteur. Toute reproduction nécessite une autorisation préalable. Les citations de presse sont reproduites avec mention de leur source.</p>
 
-    <h2 class="h3">Crédits photographiques</h2>
-    <ul class="plain-list">
-      <li>Portrait de Hasnaa Idrissi Kabbaj&nbsp;: photographie publiée par ${ext(sources.challenge, 'le magazine Challenge', 'link')} (mars 2021).</li>
+    <h2 class="h3" id="credits">Crédits photographiques</h2>
+    <ul>
+      <li>Photographies de Hasnaa Idrissi Kabbaj publiées sur son compte Instagram officiel, ${ext(igProfile, '@hasnaaidrissikabbaj', 'link')} (novembre et décembre 2026). Chaque vignette renvoie à sa publication d’origine. Les images ont seulement été recadrées et redimensionnées.</li>
+      <li>Portrait en chemisier blanc&nbsp;: photographie publiée par ${ext(sources.challenge, 'le magazine Challenge', 'link')} (mars 2021).</li>
       <li>Vignette «&nbsp;CV, c’est vous&nbsp;!&nbsp;», épisode 93&nbsp;: ${ext(sources.lavieeco, 'La Vie éco', 'link')} (juin 2026).</li>
     </ul>
 

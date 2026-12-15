@@ -1,13 +1,12 @@
-import { ext, nextChapter } from '../../layout.mjs';
+import { ext, continueTo } from '../../layout.mjs';
 import { sources } from '../../data.mjs';
 
 export default {
   path: '/mon-livre',
   nav: 'livre',
-  header: 'wine',
   title: 'Le Rein du cœur — le livre de Hasnaa Idrissi Kabbaj',
   description:
-    '« Le Rein du cœur », histoire vraie autour du don de rein, autoéditée en 2020 par Hasnaa Idrissi Kabbaj. Présentation, démarche et rencontres autour du livre.',
+    '« Le Rein du cœur », histoire vraie de don de rein publiée à compte d’auteur en 2020 par Hasnaa Idrissi Kabbaj. Le livre, sa démarche et les rencontres qu’il a suscitées.',
   ogType: 'book',
   jsonld: {
     '@context': 'https://schema.org',
@@ -20,88 +19,99 @@ export default {
   },
 
   body: (t) => `
-<section class="book-open" aria-labelledby="page-title">
-  <div class="wrap grid12">
-    <p class="chapter-num book-open__num"><span class="sign" aria-hidden="true"></span>Chapitre 03 · Mon livre</p>
-    <h1 class="book-title book-title--page" id="page-title"><span>Le Rein</span><span>du cœur</span></h1>
-    <dl class="book-facts">
-      <div><dt>Genre</dt><dd>Histoire vraie</dd></div>
-      <div><dt>Édition</dt><dd>Autoédition</dd></div>
-      <div><dt>Année</dt><dd>2020</dd></div>
-      <div><dt>Thème</dt><dd>Le don d’organes</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section book-intro" aria-labelledby="h-pres">
-  <div class="wrap grid12">
-    <h2 class="h2 book-intro__title reveal" id="h-pres">Une histoire vraie</h2>
-    <div class="book-intro__body prose">
-      <p class="lead-in">Il y a des histoires qu’on garde pour soi, et d’autres qu’on décide de raconter. Avec <cite>Le Rein du cœur</cite>, Hasnaa Idrissi Kabbaj fait le second choix&nbsp;: mettre en mots une histoire vraie de don de rein, et la publier elle-même, à compte d’auteur, en 2020.</p>
-      <p>Le livre aborde la question du don d’organes à partir d’une expérience vécue, et non d’un discours. C’est ce qui en fait aujourd’hui le point de départ de rencontres et d’échanges publics.</p>
+<section class="opening opening--plum" aria-labelledby="page-title">
+  <div class="wrap on-dark">
+    <p class="eyebrow">Mon livre</p>
+    <h1 class="book__title mt-1" id="page-title"><span>Le Rein</span><em>du cœur</em></h1>
+    <div class="book__grid">
+      <p class="lede">Une histoire vraie de don de rein, que Hasnaa Idrissi Kabbaj a choisi de mettre en mots et de publier elle-même.</p>
+      <dl class="facts">
+        <div><dt>Genre</dt><dd>Histoire vraie</dd></div>
+        <div><dt>Publication</dt><dd>2020</dd></div>
+        <div><dt>Édition</dt><dd>À compte d’auteur</dd></div>
+        <div><dt>Sujet</dt><dd>Le don d’organes</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="section section--sand" aria-labelledby="h-dem">
-  <div class="wrap grid12">
-    <h2 class="h2 book-why__title reveal" id="h-dem">Un sujet à faire connaître</h2>
-    <div class="book-why__body">
-      <p class="statement statement--sm">Le don d’organes est légal au Maroc depuis 1999 et encouragé par les autorités religieuses. Pourtant, il «&nbsp;ne fait pas partie de notre culture&nbsp;».</p>
-      <p>C’est le constat posé par l’annonce de la rencontre de 2024 autour du livre. Une histoire réelle, racontée simplement, peut aider à ouvrir cette conversation.</p>
+<section class="section" aria-labelledby="h-pres">
+  <div class="wrap chapter__grid chapter__grid--wide">
+    <p class="chapter__mark" aria-hidden="true">Raconter</p>
+    <div class="prose">
+      <h2 class="h2 reveal" id="h-pres">Une histoire qu’elle a décidé de ne pas garder pour elle</h2>
+      <p class="lede mt-2">Il y a des histoires qu’on garde pour soi, et d’autres qu’on décide de raconter. Avec <cite>Le Rein du cœur</cite>, Hasnaa Idrissi Kabbaj fait le second choix.</p>
+      <p class="mt-2">Le livre aborde le don d’organes à partir d’une expérience vécue, et non d’un discours. Le magazine Challenge y voit «&nbsp;un moment fort et émouvant&nbsp;» de son parcours. C’est aussi ce qui en fait, aujourd’hui encore, le point de départ de rencontres et d’échanges publics.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-blush" aria-labelledby="h-why">
+  <div class="wrap cause__grid">
+    <div>
+      <p class="eyebrow">Pourquoi en parler</p>
+      <h2 class="cause__statement mt-1 reveal" id="h-why">Le don d’organes est légal au Maroc depuis 1999 et encouragé par les autorités religieuses. Pourtant, il <mark>«&nbsp;ne fait pas partie de notre culture&nbsp;»</mark>.</h2>
+      <p class="source">Citation&nbsp;: annonce de la rencontre de 2024, ${ext(sources.lodj, 'L’ODJ Média', 'link')}</p>
+    </div>
+    <div class="cause__aside">
+      <p>Une histoire réelle, racontée simplement, aide à ouvrir cette conversation, en famille comme en public.</p>
+      <p class="mt-1"><a class="link--arrow" href="/engagements">Les repères sur le don au Maroc</a></p>
     </div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="h-renc">
   <div class="wrap">
-    <h2 class="h2 reveal" id="h-renc">Rencontres autour du livre</h2>
-    <article class="event">
-      <p class="event__date"><time datetime="2024-10-31"><span class="event__day">31</span><span class="event__month">octobre 2024</span></time></p>
-      <div class="event__body">
-        <h3 class="h3">Rencontre avec Le Féminin Pluriel</h3>
-        <p>Dans le cadre des Jeudis de la culture, Le Féminin Pluriel organisait une rencontre autour du <cite>Rein du cœur</cite> et du don d’organes. L’annonce prévoyait les interventions&nbsp;:</p>
-        <ul class="plain-list">
-          <li>du Dr Malika Alaoui, pharmacienne, docteure en études islamiques et prédicatrice au Conseil local des Oulémas&nbsp;;</li>
-          <li>de la Pr Hakima Rhou, néphrologue et cheffe du service de néphrologie de l’hôpital Cheikh Zaid, à Rabat&nbsp;;</li>
-          <li>et le témoignage de M. Ayoub Bousslam, après le don de rein qu’il a reçu.</li>
+    <h2 class="h2 reveal" id="h-renc">Le livre, <em>en rencontre</em></h2>
+    <article class="invitation mt-3" aria-labelledby="h-event">
+      <div>
+        <p class="eyebrow">Jeudis de la culture</p>
+        <p class="invitation__date mt-1"><time datetime="2024-10-31"><span class="invitation__day">31</span> <span class="invitation__month">octobre 2024</span></time></p>
+      </div>
+      <div>
+        <h3 class="h3" id="h-event">Rencontre avec Le Féminin Pluriel</h3>
+        <p class="mt-1">Le Féminin Pluriel organisait une rencontre autour du <cite>Rein du cœur</cite> et du don d’organes. L’annonce prévoyait trois regards complémentaires&nbsp;:</p>
+        <ul>
+          <li>le Dr Malika Alaoui, pharmacienne, docteure en études islamiques et prédicatrice au Conseil local des Oulémas&nbsp;;</li>
+          <li>la Pr Hakima Rhou, néphrologue et cheffe du service de néphrologie de l’hôpital Cheikh Zaid, à Rabat&nbsp;;</li>
+          <li>le témoignage de M. Ayoub Bousslam, après le don de rein qu’il a reçu.</li>
         </ul>
-        <p class="source-line">Source&nbsp;: ${ext(sources.lodj, 'L’ODJ Média, 21 octobre 2024', 'link link--small')}</p>
+        <p class="source">Source&nbsp;: ${ext(sources.lodj, 'L’ODJ Média, 21 octobre 2024', 'link')}</p>
       </div>
     </article>
   </div>
 </section>
 
-<section class="section section--ink book-get" aria-labelledby="h-get">
-  <div class="wrap grid12">
-    <h2 class="h2 book-get__title reveal" id="h-get">Se procurer le livre</h2>
-    <div class="book-get__body">
-      <p>Pour obtenir un exemplaire, organiser une dédicace ou proposer une rencontre autour du livre, le plus simple est d’écrire directement à Hasnaa.</p>
-      <a class="btn btn--light" href="/contact">Se renseigner sur le livre</a>
+<section class="section bg-plum" aria-labelledby="h-get">
+  <div class="wrap cause__grid on-dark">
+    <div>
+      <h2 class="h2 reveal" id="h-get">Se procurer le livre, <em>l’inviter chez vous</em></h2>
+      <p class="mt-2 prose">Pour obtenir un exemplaire, organiser une dédicace ou proposer une rencontre autour du livre dans une école, une association ou une entreprise, le plus simple est d’écrire directement à Hasnaa.</p>
+    </div>
+    <div style="align-self:end">
+      <a class="btn btn--paper" href="/contact">Écrire à propos du livre</a>
     </div>
   </div>
 </section>
 
-<section class="section section--sand" aria-labelledby="h-press">
+<section class="section section--tight" aria-labelledby="h-press">
   <div class="wrap">
-    <h2 class="h2 reveal" id="h-press">Le livre dans la presse</h2>
-    <ul class="media-list">
-      <li class="media-row">
-        <p class="media-row__meta"><span>Presse</span><time datetime="2024-10-21">21 octobre 2024</time></p>
-        <h3 class="media-row__title">Rencontre autour du livre « Le Rein du cœur »</h3>
-        <p class="media-row__outlet">L’ODJ Média</p>
-        ${ext(sources.lodj, 'Lire', 'link media-row__cta')}
+    <h2 class="h3" id="h-press">Le livre dans la presse</h2>
+    <ul class="press-list mt-2">
+      <li class="press-item">
+        <p class="press-item__outlet">L’ODJ Média</p>
+        <div><p class="press-item__title">Rencontre autour du livre «&nbsp;Le Rein du cœur&nbsp;»</p><p class="press-item__meta">Annonce · <time datetime="2024-10-21">21 octobre 2024</time></p></div>
+        ${ext(sources.lodj, 'Lire<span class="sr-only"> : Rencontre autour du livre</span>', 'link--arrow press-item__cta')}
       </li>
-      <li class="media-row">
-        <p class="media-row__meta"><span>Presse</span><time datetime="2021-03-21">21 mars 2021</time></p>
-        <h3 class="media-row__title">« 50 femmes qui comptent » : un portrait qui évoque le livre</h3>
-        <p class="media-row__outlet">Challenge</p>
-        ${ext(sources.challenge, 'Lire', 'link media-row__cta')}
+      <li class="press-item">
+        <p class="press-item__outlet">Challenge</p>
+        <div><p class="press-item__title">«&nbsp;50 femmes qui comptent&nbsp;»&nbsp;: un portrait qui évoque le livre</p><p class="press-item__meta">Portrait · <time datetime="2021-03-21">21 mars 2021</time></p></div>
+        ${ext(sources.challenge, 'Lire<span class="sr-only"> : 50 femmes qui comptent</span>', 'link--arrow press-item__cta')}
       </li>
     </ul>
   </div>
 </section>
 
-${nextChapter(t, { href: '/engagements', num: '04', label: 'Engagements', text: 'Faire connaître le don d’organes.' })}
+${continueTo(t, { href: '/engagements', label: 'Engagements', text: 'Le don d’organes au Maroc, en questions simples.', tone: 'cream' })}
 `,
 };

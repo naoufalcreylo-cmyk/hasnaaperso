@@ -42,12 +42,12 @@ await cp(join(root, 'src/assets'), join(dist, 'assets'), { recursive: true });
 const fontDir = join(dist, 'assets/fonts');
 await mkdir(fontDir, { recursive: true });
 const fonts = [
-  ['cormorant-garamond', ['latin-500-normal', 'latin-500-italic', 'latin-600-normal', 'latin-ext-500-normal']],
-  ['manrope', ['latin-400-normal', 'latin-500-normal', 'latin-600-normal', 'latin-ext-400-normal']],
+  ['fraunces', ['latin-opsz-normal', 'latin-opsz-italic']],
+  ['hanken-grotesk', ['latin-wght-normal']],
 ];
 for (const [fam, variants] of fonts) {
   for (const v of variants) {
-    const src = join(root, 'node_modules/@fontsource', fam, 'files', `${fam}-${v}.woff2`);
+    const src = join(root, 'node_modules/@fontsource-variable', fam, 'files', `${fam}-${v}.woff2`);
     if (existsSync(src)) await cp(src, join(fontDir, `${fam}-${v}.woff2`));
     else console.warn('  ! police manquante :', src);
   }

@@ -94,3 +94,48 @@ export const timeline = [
   { year: '2024', title: 'Rencontre autour du livre', text: 'Le 31 octobre, avec Le Féminin Pluriel, dans le cadre des Jeudis de la culture.', src: sources.lodj, srcLabel: 'L’ODJ' },
   { year: '2026', title: '« CV, c’est vous ! », épisode 93', text: 'La Vie éco consacre un épisode à son parcours de cheffe d’entreprise.', src: sources.lavieeco, srcLabel: 'La Vie éco' },
 ];
+
+// Sélection de publications Instagram (@hasnaaidrissikabbaj), relevée le 15 décembre 2026.
+// Sélection maintenue à la main : elle ne se met PAS à jour automatiquement.
+// `quote` : texte exact de la légende publiée ; `summary` : résumé fidèle (légende en arabe/darija ou absente).
+const IG = 'https://www.instagram.com/';
+export const igPosts = [
+  { code: 'Dg5cm8Oxvqv', kind: 'reel', date: '2026-12-13', dateLabel: '13 décembre 2026', topic: 'Couleurs',
+    alt: 'Hasnaa Idrissi Kabbaj en tenue marron, assise dans un salon, sous le titre « Le marron et moi ».',
+    quote: 'Le marron m’accompagne depuis mon adolescence. Une couleur intemporelle qui évoque mes racines, l’authenticité, la force tranquille et l’élégance naturelle.' },
+  { code: 'Dgx3fodRsFN', kind: 'reel', date: '2026-12-10', dateLabel: '10 décembre 2026', topic: 'Décoration',
+    alt: 'Hasnaa Idrissi Kabbaj présente un nuancier « Aqua Splash, couleur de l’année 2027 ».',
+    summary: 'Une vidéo sur « Aqua Splash », présentée comme la couleur de l’année 2027.' },
+  { code: 'DgqMEycORxL', kind: 'reel', date: '2026-12-07', dateLabel: '7 décembre 2026', topic: 'BINATNA Talk',
+    alt: 'Hasnaa Idrissi Kabbaj, foulard coloré, dans un épisode de BINATNA Talk.',
+    summary: 'BINATNA Talk, en darija : la différence entre être occupé toute la journée et être réellement productif.' },
+  { code: 'DglBISuEckO', kind: 'p', date: '2026-12-05', dateLabel: '5 décembre 2026', topic: 'Réflexion',
+    alt: 'Hasnaa Idrissi Kabbaj à son bureau, sous la phrase « Réussir dans la vie, c’est atteindre ses objectifs, construire une carrière et obtenir la reconnaissance. »',
+    quote: 'Et pour vous que signifie réussir sa vie ?' },
+  { code: 'DgaxmfAOsV_', kind: 'reel', date: '2026-12-01', dateLabel: '1er décembre 2026', topic: 'Réflexion',
+    alt: 'Hasnaa Idrissi Kabbaj en chemisier marron, en extérieur, sous un titre en arabe : « Une seconde chance ».',
+    summary: 'Une vidéo en arabe titrée « فرصة ثانية » (« Une seconde chance »).' },
+  { code: 'DgS3GWwx5Dc', kind: 'reel', date: '2026-11-28', dateLabel: '28 novembre 2026', topic: 'BINATNA Talk',
+    alt: 'Hasnaa Idrissi Kabbaj en gilet blanc et foulard doré, dans un épisode de BINATNA Talk.',
+    summary: 'En darija : comment la manière de commencer sa matinée peut changer toute la journée.' },
+  { code: 'DgIykO0RumB', kind: 'reel', date: '2026-11-24', dateLabel: '24 novembre 2026', topic: 'Sa boutique',
+    alt: 'Hasnaa Idrissi Kabbaj se reflète dans un grand miroir aux contours ondulés, dans sa boutique.',
+    quote: 'J’aime me promener dans ma boutique, contempler mes créations et savourer le fruit de mon travail.' },
+  { code: 'Df7-oQCkcdJ', kind: 'p', date: '2026-11-19', dateLabel: '19 novembre 2026', topic: 'Voyage',
+    alt: 'Hasnaa Idrissi Kabbaj à Paris, chapeau et col duveteux beige, lunettes rondes.',
+    quote: 'Just a pure Paris moment…' },
+  { code: 'Df5SNQVRm1n', kind: 'p', date: '2026-11-18', dateLabel: '18 novembre 2026', topic: 'Réflexion',
+    alt: 'Hasnaa Idrissi Kabbaj en pull marron, près d’une lampe rouge, avec un texte en arabe.',
+    summary: 'Une leçon de vie, écrite en arabe, suivie d’une question : « Ça vous parle mes ami(es) ? »' },
+  { code: 'Dfxt2vvEWRk', kind: 'p', date: '2026-11-15', dateLabel: '15 novembre 2026', topic: 'Racines',
+    alt: 'Hasnaa Idrissi Kabbaj en caftan de velours brodé, assise devant un mur de zellige.',
+    quote: 'Je me sens dans mon élément quand je porte mon caftan. Il me rappelle mes racines et ces traditions marocaines que j’aime depuis toujours.' },
+  { code: 'DfiDvWJx4j4', kind: 'reel', date: '2026-11-09', dateLabel: '9 novembre 2026', topic: 'Décoration',
+    alt: 'Hasnaa Idrissi Kabbaj en robe de dentelle blanche, sous le titre « Tendances 2006 · 2016 · 2026 ».',
+    summary: 'Une vidéo « Tendances 2006 · 2016 · 2026 ».' },
+  { code: 'DfaQPMGRCeq', kind: 'reel', date: '2026-11-06', dateLabel: '6 novembre 2026', topic: 'Racines',
+    alt: 'Hasnaa Idrissi Kabbaj, drapeau marocain à la main, sur une 2CV verte dans le désert.',
+    quote: 'Le Maroc, je le porte dans mon cœur, dans mes racines et dans tout ce que je transmets.' },
+].map((p) => ({ ...p, url: `${IG}${p.kind}/${p.code}/` }));
+export const igById = Object.fromEntries(igPosts.map((p) => [p.code, p]));
+export const igProfile = 'https://www.instagram.com/hasnaaidrissikabbaj/';
