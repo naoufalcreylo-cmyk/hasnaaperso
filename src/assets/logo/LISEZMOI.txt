@@ -1,0 +1,4 @@
+Déposer ici le logo HIK fourni (noir et bronze), de préférence en SVG,
+ainsi qu'une version claire pour les fonds foncés.
+Puis renseigner les noms de fichiers dans site.config.mjs > logo.
+Le monogramme typographique affiché en attendant est provisoire.

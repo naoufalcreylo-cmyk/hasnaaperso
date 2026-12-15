@@ -1,0 +1,17 @@
+{
+  "name": "hasnaa-idrissi-kabbaj-site",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Site personnel de Hasnaa Idrissi Kabbaj — générateur statique multipage.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs --prod",
+    "start": "node build.mjs && node serve.mjs",
+    "serve": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/manrope": "^5.1.0"
+  }
+}

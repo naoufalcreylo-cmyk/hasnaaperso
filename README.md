@@ -1,0 +1,34 @@
+# Site de Hasnaa Idrissi Kabbaj — v2
+
+Site statique multipage, généré par un petit script Node (aucun framework).
+
+## Lancer en local
+
+```bash
+npm install          # polices Cormorant Garamond + Manrope (auto-hébergées)
+npm start            # construit l'aperçu de travail puis sert http://localhost:4321
+```
+
+- `npm run build` : aperçu de travail (pages en `noindex`, maquette du formulaire visible sur /contact).
+- `npm run build:prod` : version publique.
+- Sur Vercel, `vercel.json` lance la construction. Les déploiements de prévisualisation donnent l'aperçu de travail ; le déploiement de production donne la version publique.
+
+## Routes
+
+`/` · `/mon-histoire` · `/entreprendre` · `/mon-livre` · `/engagements` · `/medias` · `/actualites` · `/contact` · `/mentions-legales` (+ `404.html`).
+Les anciennes adresses en `.html` sont redirigées (301) vers les nouvelles.
+
+## Mettre à jour
+
+| Quoi | Où |
+|---|---|
+| Logo, e-mail, formulaire, réseaux sociaux | `site.config.mjs` |
+| Médias, repères datés, liens sources | `src/data.mjs` (alimente Accueil, Médias, Actualités, Mon histoire) |
+| Textes d'une page | `src/pages/fr/<page>.mjs` |
+| Menu, pied de page | `src/i18n/fr.mjs` |
+| Couleurs, typographie, mise en page | `src/assets/css/style.css` |
+| Photos | `src/assets/img/` (variantes 400/744 px, .webp + .jpg) |
+
+**Formulaire** : créer un formulaire chez un service d'envoi (Formspree, Basin, Getform…), puis indiquer son URL dans `formEndpoint`. Le formulaire apparaît alors sur le site public, envoie réellement les messages et n'affiche la confirmation qu'en cas de réponse positive du service.
+
+**Autres langues** : ajouter `'ar'` ou `'en'` à `locales`, créer `src/i18n/ar.mjs` (`dir: 'rtl'`) et `src/pages/ar/`. Les pages seront publiées sous `/ar/…`. Il faudra aussi ajouter une police arabe et les balises `hreflang`.
