@@ -27,7 +27,8 @@ Les anciennes adresses en `.html` sont redirigées (301) vers les nouvelles.
 | Textes d'une page | `src/pages/fr/<page>.mjs` |
 | Menu, pied de page | `src/i18n/fr.mjs` |
 | Couleurs, typographie, mise en page | `src/assets/css/style.css` |
-| Photos | `src/assets/img/` (variantes 400/744 px, .webp + .jpg) |
+| Photos | `src/assets/img/` (plusieurs largeurs, .webp + .jpg) |
+| Sélection Instagram (galerie, Actualités) | `igPosts` dans `src/data.mjs` + vignettes 480 px dans `src/assets/img/ig/`. Sélection manuelle : elle ne se met pas à jour seule. |
 
 **Formulaire** : créer un formulaire chez un service d'envoi (Formspree, Basin, Getform…), puis indiquer son URL dans `formEndpoint`. Le formulaire apparaît alors sur le site public, envoie réellement les messages et n'affiche la confirmation qu'en cas de réponse positive du service.
 
