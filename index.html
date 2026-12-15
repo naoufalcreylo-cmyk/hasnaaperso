@@ -3,78 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hasnaa Idrissi Kabbaj — Entrepreneure, auteure de « Le Rein du cœur »</title>
-  <meta name="description" content="Hasnaa Idrissi Kabbaj, entrepreneure marocaine et auteure du « Rein du cœur ». Parcours, activités, prises de parole et engagement pour la sensibilisation au don d'organes.">
+  <title>Hasnaa Idrissi Kabbaj — Entrepreneure, auteure du « Rein du cœur »</title>
+  <meta name="description" content="Hasnaa Idrissi Kabbaj, entrepreneure à Casablanca et auteure du « Rein du cœur ». Diriger, écrire, transmettre : découvrez son parcours, son livre et ses engagements.">
+  <link rel="canonical" href="https://hasnaaperso.vercel.app/">
 
-  <!-- Préparation multilingue : ajouter ici les balises hreflang
-       lorsque d'autres langues seront publiées. Exemple :
-       <link rel="alternate" hreflang="fr" href="https://www.example.com/" />
-       <link rel="alternate" hreflang="ar" href="https://www.example.com/ar/" /> -->
+  <!-- Préparation multilingue : ajouter les balises hreflang (fr, ar, en)
+       lorsque les versions seront publiées. -->
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Hasnaa Idrissi Kabbaj — Entrepreneure, auteure">
-  <meta property="og:description" content="Entreprendre, écrire, transmettre : le parcours d'Hasnaa Idrissi Kabbaj, auteure du « Rein du cœur ».">
-  <!-- OG image à fournir : portrait officiel ou visuel du livre -->
-  <!-- <meta property="og:image" content="assets/og-image.jpg"> -->
+  <meta property="og:description" content="Diriger, écrire, transmettre : trois manières de donner. Découvrez l'univers d'Hasnaa Idrissi Kabbaj.">
+  <meta property="og:image" content="assets/img/hasnaa-portrait.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- LOGO : monogramme typographique temporaire recréé en SVG d'après le logo fourni.
-       Remplacer par le fichier officiel (assets/logo.svg ou .png) avant publication. -->
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "name": "Hasnaa Idrissi Kabbaj",
-        "nationality": "Maroc",
-        "jobTitle": "Entrepreneure et auteure",
-        "sameAs": ["https://www.instagram.com/hasnaaidrissikabbaj/"]
-      },
-      {
-        "@type": "Book",
-        "name": "Le Rein du cœur",
-        "author": { "@type": "Person", "name": "Hasnaa Idrissi Kabbaj" },
-        "datePublished": "2020",
-        "inLanguage": "fr"
-      }
-    ]
+    "@type": "Person",
+    "name": "Hasnaa Idrissi Kabbaj",
+    "nationality": "Maroc",
+    "jobTitle": "Entrepreneure et auteure",
+    "sameAs": ["https://www.instagram.com/hasnaaidrissikabbaj/"]
   }
   </script>
 </head>
-<body>
+<body data-page="accueil">
 
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
-  <!-- ============ EN-TÊTE ============ -->
-  <header class="site-header" id="haut">
-    <div class="container header-inner">
-      <a class="brand" href="#haut" aria-label="Hasnaa Idrissi Kabbaj — retour à l'accueil">
-        <svg class="brand-mark" viewBox="0 0 120 44" role="img" aria-label="Monogramme HIK">
-          <text x="0" y="34" class="brand-letters">HIK</text>
-          <path class="brand-swoosh" d="M6 40 C 40 18, 78 26, 118 8" fill="none"/>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="Accueil — Hasnaa Idrissi Kabbaj">
+        <svg class="logo" viewBox="0 0 128 44" aria-hidden="true" focusable="false">
+          <text x="0" y="33" class="logo-t">HIK</text>
+          <path class="logo-f" d="M3 39 C 40 15, 84 27, 126 8"/>
         </svg>
-        <span class="brand-name">Hasnaa Idrissi Kabbaj</span>
+        <span class="brand-n">Hasnaa Idrissi Kabbaj</span>
       </a>
-
-      <nav class="main-nav" aria-label="Navigation principale">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="sr-only">Menu</span>
-        </button>
-        <ul id="nav-list" class="nav-list">
-          <li><a href="#parcours">Mon parcours</a></li>
-          <li><a href="#activites">Mes activités</a></li>
-          <li><a href="#livre">Mon livre</a></li>
-          <li><a href="#medias">Médias</a></li>
-          <li><a href="#engagements">Engagements</a></li>
-          <li><a class="nav-cta" href="#contact">Contact</a></li>
+      <button class="burger" aria-expanded="false" aria-controls="nav-list" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="index.html" data-nav="accueil">Accueil</a></li>
+          <li><a href="histoire.html" data-nav="histoire">Mon histoire</a></li>
+          <li><a href="entreprendre.html" data-nav="entreprendre">Entreprendre</a></li>
+          <li><a href="livre.html" data-nav="livre">Mon livre</a></li>
+          <li><a href="engagements.html" data-nav="engagements">Engagements</a></li>
+          <li><a href="medias.html" data-nav="medias">Médias</a></li>
+          <li><a href="actualites.html" data-nav="actualites">Actualités</a></li>
+          <li><a href="contact.html" data-nav="contact" class="nav-cta">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -82,381 +63,280 @@
 
   <main id="contenu">
 
-    <!-- ============ 1. HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Entrepreneure · Auteure · Engagée</p>
-          <h1 id="hero-title">Hasnaa<br>Idrissi Kabbaj</h1>
-          <p class="hero-sub">Entreprendre, écrire, transmettre — un parcours marocain
-          qui relie l'ambition au sens du partage.</p>
+    <!-- ========== HERO ========== -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="wrap hero-grid">
+        <div class="hero-in">
+          <p class="hero-eyebrow">Entrepreneure · Auteure · Engagée — Casablanca</p>
+          <h1 id="titre-hero">Hasnaa<br><em>Idrissi Kabbaj</em></h1>
+          <p class="hero-sub">Diriger, écrire, transmettre : trois manières
+          de donner — et une seule histoire, la mienne.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#parcours">Découvrir mon parcours</a>
-            <a class="btn btn-outline" href="#contact">Me contacter</a>
+            <a class="btn btn-bronze" href="histoire.html">Découvrir mon histoire <span class="fleche" aria-hidden="true">→</span></a>
+            <a class="btn btn-clair" href="contact.html">Me contacter</a>
           </div>
         </div>
-        <figure class="hero-portrait">
-          <!-- PHOTO À FOURNIR : portrait officiel de Hasnaa (format portrait, lumière naturelle) -->
-          <div class="ph ph-portrait" role="img" aria-label="Portrait de Hasnaa Idrissi Kabbaj — photographie à intégrer">
-            <span>Portrait officiel<br><em>photographie à fournir</em></span>
+        <figure class="hero-photo rev">
+          <div class="arche cadre">
+            <img src="assets/img/hasnaa-portrait.jpg" alt="Portrait de Hasnaa Idrissi Kabbaj, souriante, blouse blanche, sur fond sombre" width="1402" height="1024" fetchpriority="high">
           </div>
+          <figcaption>Portrait publié par le magazine Challenge, mars 2021.</figcaption>
         </figure>
       </div>
-    </section>
-
-    <!-- ============ INTRODUCTION / VISION ============ -->
-    <section class="intro section" aria-labelledby="intro-title">
-      <div class="container narrow reveal">
-        <p class="section-kicker">Bienvenue</p>
-        <h2 id="intro-title" class="sr-only">Introduction</h2>
-        <p class="lede">Je m'appelle Hasnaa Idrissi Kabbaj. Entrepreneure à Casablanca,
-        j'ai construit mon parcours dans l'univers de l'aménagement et du mobilier.
-        En parallèle, l'écriture et la transmission occupent une place centrale dans
-        ma vie&nbsp;: elles sont ma manière de partager ce que l'expérience — professionnelle
-        et humaine — m'a appris.</p>
-        <p class="lede lede-second">Ce site rassemble les différents fils de ce parcours&nbsp;:
-        l'entreprise, le livre, les rencontres, et un engagement qui me tient
-        profondément à cœur&nbsp;: la sensibilisation au don d'organes.</p>
-      </div>
-    </section>
-
-    <!-- ============ 2. MON PARCOURS ============ -->
-    <section class="section parcours" id="parcours" aria-labelledby="parcours-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">Mon parcours</p>
-          <h2 id="parcours-title">Une histoire de commerce,<br>d'humain et d'écriture</h2>
-        </header>
-
-        <div class="parcours-grid">
-          <div class="parcours-recit reveal">
-            <p>Formée à la gestion et au commerce, j'ai très tôt été attirée par
-            l'entrepreneuriat. Après mon diplôme de HEM Business School à Casablanca,
-            je me suis naturellement tournée vers le commerce, un secteur exigeant
-            où chaque réussite se construit sur la durée et la confiance.</p>
-            <p>Ce chemin m'a conduite à créer Mobilia Office, une entreprise
-            spécialisée dans l'ameublement et l'aménagement des espaces de vie
-            et de travail. Y accompagner clients et équipes, jour après jour,
-            reste une source d'apprentissage constante.</p>
-            <p>Mais l'entrepreneuriat ne résume pas mon parcours. Pendant cinq années,
-            j'ai suivi des études de psychothérapie — un choix personnel qui a
-            profondément changé mon regard sur les autres et sur le monde.
-            C'est de ce même mouvement qu'est né mon livre,
-            <a href="#livre"><em>Le Rein du cœur</em></a>, récit d'une épreuve
-            familiale devenue un plaidoyer pour le don d'organes.</p>
-          </div>
-
-          <!-- Chronologie : seules les dates vérifiées dans des sources publiques figurent ici. -->
-          <ol class="timeline reveal" aria-label="Étapes principales du parcours">
-            <li>
-              <span class="timeline-date">1996</span>
-              <p>Diplômée de HEM Business School, Casablanca.
-              Début d'un parcours dans le commerce.</p>
-            </li>
-            <li>
-              <span class="timeline-date timeline-date-tbc">à confirmer</span>
-              <p>Création de Mobilia Office, entreprise d'ameublement et
-              d'aménagement de mobilier de maison et de bureau.
-              <span class="tbc-note">Année de création à confirmer.</span></p>
-            </li>
-            <li>
-              <span class="timeline-date">2020</span>
-              <p>Publication en autoédition du <em>Rein du cœur</em>,
-              un témoignage sur le don d'organes.</p>
-            </li>
-            <li>
-              <span class="timeline-date">2021</span>
-              <p>Portrait dans la série « 50 femmes qui comptent »
-              du magazine Challenge.</p>
-            </li>
-            <li>
-              <span class="timeline-date">2024</span>
-              <p>Rencontre-débat autour du livre organisée par Le Féminin Pluriel,
-              consacrée au don d'organes au Maroc.</p>
-            </li>
-            <li>
-              <span class="timeline-date">2026</span>
-              <p>Participation à l'épisode 93 de « CV, c'est vous ! »,
-              la série vidéo qui raconte les métiers et les parcours.</p>
-            </li>
-          </ol>
-        </div>
-
-        <blockquote class="pullquote reveal">
-          <p>« La femme constitue un maillon très important de la société.
-          Elle est multitâche, dans la mesure où elle parvient à gérer
-          plusieurs responsabilités en même temps. »</p>
-          <cite>— Hasnaa Idrissi Kabbaj, magazine Challenge, mars 2021</cite>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ============ 3. MES ACTIVITÉS ============ -->
-    <section class="section activites" id="activites" aria-labelledby="activites-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">Mes activités</p>
-          <h2 id="activites-title">Quatre univers, un même fil</h2>
-          <p class="section-intro">Entreprendre, écrire, transmettre, s'engager :
-          des activités distinctes, réunies par une même conviction — la valeur
-          de l'expérience partagée.</p>
-        </header>
-
-        <div class="cards">
-          <article class="card reveal">
-            <span class="card-num" aria-hidden="true">01</span>
-            <h3>Entrepreneuriat</h3>
-            <p>Direction de Mobilia Office, entreprise spécialisée dans
-            l'ameublement et l'aménagement des espaces de vie et de travail,
-            de la maison au bureau.</p>
-            <p class="card-note">Dénomination exacte de l'entreprise à confirmer
-            (Mobilia Office / Mobilia Triangle d'Or selon les sources).</p>
-          </article>
-
-          <article class="card reveal">
-            <span class="card-num" aria-hidden="true">02</span>
-            <h3>Écriture</h3>
-            <p>Auteure du <em>Rein du cœur</em> (2020), un récit autobiographique
-            né d'une histoire vraie : le don d'un rein à son frère, et tout ce
-            que ce geste révèle de la solidarité humaine.</p>
-          </article>
-
-          <article class="card reveal">
-            <span class="card-num" aria-hidden="true">03</span>
-            <h3>Partage d'expérience</h3>
-            <p>Interviews, rencontres et échanges autour du parcours
-            entrepreneurial et de la place des femmes dans l'économie marocaine —
-            pour que chaque parcours serve d'exemple à d'autres.</p>
-          </article>
-
-          <article class="card reveal">
-            <span class="card-num" aria-hidden="true">04</span>
-            <h3>Engagement</h3>
-            <p>Sensibilisation au don d'organes : porter la parole des donneurs,
-            lever les craintes et informer, pour qu'un geste possible devienne
-            un geste envisageable.</p>
-          </article>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-in">
+          <span><b>Entreprendre</b> — Écrire — <b>Transmettre</b> — Donner — Casablanca —&nbsp;</span>
+          <span><b>Entreprendre</b> — Écrire — <b>Transmettre</b> — Donner — Casablanca —&nbsp;</span>
         </div>
       </div>
     </section>
 
-    <!-- ============ 4. MON LIVRE ============ -->
-    <section class="section livre" id="livre" aria-labelledby="livre-title">
-      <div class="container livre-grid">
-        <figure class="livre-cover reveal">
-          <!-- VISUEL À FOURNIR : couverture officielle du « Rein du cœur » (scan HD) -->
-          <div class="ph ph-cover" role="img" aria-label="Couverture du livre Le Rein du cœur — visuel à intégrer">
-            <span>Couverture du livre<br><em>visuel officiel à fournir</em></span>
-          </div>
-        </figure>
+    <!-- ========== INTRODUCTION ========== -->
+    <section class="sect" aria-labelledby="titre-univers">
+      <div class="wrap">
+        <p class="kicker rev">Bienvenue</p>
+        <h2 id="titre-univers" class="sr-only">L'univers d'Hasnaa</h2>
+        <p class="lede rev" style="max-width:50rem">Je m'appelle Hasnaa Idrissi Kabbaj.
+        Entrepreneure dans l'aménagement et le mobilier, auteure d'un récit
+        né d'une épreuve intime, engagée pour le don d'organes&nbsp;: ce site
+        rassemble les fils d'une même vie — <em>faite de travail, d'humain
+        et de transmission</em>.</p>
 
-        <div class="livre-text reveal">
-          <p class="section-kicker">Mon livre</p>
-          <h2 id="livre-title">Le Rein du cœur</h2>
-          <p class="livre-meta">Récit autobiographique · Autoédition, 2020</p>
-
-          <p><em>Le Rein du cœur</em> raconte une histoire vraie : celle d'un don
-          de rein fait à un frère, et du chemin intérieur qui mène à un tel geste.
-          À travers ce récit intime, le livre ouvre une réflexion plus large sur
-          le don d'organes — un sujet encore tabou alors même qu'il sauve des vies.</p>
-
-          <p>Au Maroc, le don d'organes est encadré par la loi depuis 1999 et
-          encouragé par les autorités religieuses. Pourtant, les mentalités restent
-          réticentes, faute d'information et de témoignages. Ce livre est ma façon
-          de contribuer à faire évoluer les regards : montrer, par le réel, qu'un
-          don peut changer une vie sans gâcher celle de celui qui donne.</p>
-
-          <!-- LIEN D'ACHAT : à ajouter uniquement si un canal de vente officiel existe
-               (librairie en ligne, contact de l'auteure, etc.) -->
-          <div class="livre-actions">
-            <a class="btn btn-primary" href="#contact">Demander le livre</a>
-            <a class="btn btn-outline" href="#medias">Rencontres autour du livre</a>
-          </div>
-          <p class="fine-print">Le lien d'achat sera ajouté dès qu'un canal
-          de vente officiel sera confirmé.</p>
-        </div>
+        <ul class="grands-liens">
+          <li class="rev"><a href="histoire.html">
+            <span class="titre-lien">Mon <em>histoire</em></span>
+            <span class="meta-lien">Le parcours, de HEM à l'écriture</span>
+          </a></li>
+          <li class="rev rev-d1"><a href="entreprendre.html">
+            <span class="titre-lien">Entre<em>prendre</em></span>
+            <span class="meta-lien">Mobilia Office · Casablanca</span>
+          </a></li>
+          <li class="rev rev-d2"><a href="livre.html">
+            <span class="titre-lien">Le <em>Rein du cœur</em></span>
+            <span class="meta-lien">Un récit autobiographique · 2020</span>
+          </a></li>
+          <li class="rev rev-d2"><a href="engagements.html">
+            <span class="titre-lien">Mes <em>engagements</em></span>
+            <span class="meta-lien">Sensibilisation au don d'organes</span>
+          </a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ 5. MÉDIAS ET PRISES DE PAROLE ============ -->
-    <section class="section medias" id="medias" aria-labelledby="medias-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">Médias &amp; prises de parole</p>
-          <h2 id="medias-title">Elles et ils en parlent</h2>
-          <p class="section-intro">Interviews, portraits et rencontres publiques —
-          uniquement des sources publiées et vérifiables.</p>
-        </header>
-
-        <ul class="media-list">
-          <li class="media-item reveal">
-            <div class="media-info">
-              <p class="media-type">Vidéo · Interview</p>
-              <h3>« CV, c'est vous ! » — Épisode 93</h3>
-              <p class="media-desc">Hasnaa Idrissi Kabbaj y partage son parcours
-              d'entrepreneure et l'importance de croire en ses aspirations.</p>
-              <p class="media-source">Concept de La Vie éco · relayé par FranceAfric · juin 2026</p>
-            </div>
-            <a class="media-link" href="https://franceafric.com/article/cv-c-est-vous-episode-93-hasnaa-idrissi-kabbaj-une-entrepreneuse-inspirante"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Voir l'épisode 93 de CV c'est vous sur FranceAfric (nouvel onglet)">Voir →</a>
+    <!-- ========== PARCOURS ========== -->
+    <section class="sect fond-beige" aria-labelledby="titre-parcours">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div class="wrap duo duo-decale">
+        <div class="rev">
+          <p class="kicker">Le parcours</p>
+          <h2 id="titre-parcours">Du commerce<br>à l'écriture</h2>
+          <p>Diplômée de HEM Business School en 1996, j'ai fait du commerce
+          mon terrain d'apprentissage, puis de l'entrepreneuriat mon métier.
+          À la tête de Mobilia Office, j'aménage les espaces où les autres
+          travaillent et vivent.</p>
+          <p>En parallèle, cinq années d'études de psychothérapie ont changé
+          mon regard. Et une épreuve familiale m'a conduite à l'écriture&nbsp;:
+          raconter pour que d'autres osent.</p>
+          <a class="lien" href="histoire.html">Lire mon histoire <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="timeline rev rev-d1">
+          <li>
+            <span class="an">1996</span>
+            <p><span class="t-etape">La formation</span>
+            Diplôme de HEM Business School, Casablanca. Les bases du commerce
+            et de la gestion.</p>
           </li>
-
-          <li class="media-item reveal">
-            <div class="media-info">
-              <p class="media-type">Rencontre-débat</p>
-              <h3>Rencontre autour du « Rein du cœur »</h3>
-              <p class="media-desc">Soirée organisée par Le Féminin Pluriel autour
-              du livre et du don d'organes, avec témoignages de donneur et de
-              receveur, et l'éclairage de spécialistes.</p>
-              <p class="media-source">Le Féminin Pluriel · annoncé par L'ODJ · 31 octobre 2024</p>
-            </div>
-            <a class="media-link" href="https://www.lodj.ma/Rencontre-autour-du-livre-de-Mme-Hasnaa-Idrissi-Kabbaj-LE-REIN-DU-COEUR_a112337.html"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Lire l'annonce de la rencontre sur L'ODJ (nouvel onglet)">Lire →</a>
+          <li>
+            <span class="an">2020</span>
+            <p><span class="t-etape">Le livre</span>
+            Publication en autoédition du <em>Rein du cœur</em>, récit d'un don
+            de rein au sein de ma famille.</p>
           </li>
+          <li>
+            <span class="an">2024</span>
+            <p><span class="t-etape">La parole publique</span>
+            Rencontre-débat du Féminin Pluriel autour du livre et du don
+            d'organes au Maroc.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-          <li class="media-item reveal">
-            <div class="media-info">
-              <p class="media-type">Presse · Portrait</p>
-              <h3>« 50 femmes qui comptent »</h3>
-              <p class="media-desc">Portrait consacré à son parcours
-              entrepreneurial, à sa vision du rôle des femmes et à l'histoire
-              à l'origine de son livre.</p>
-              <p class="media-source">Magazine Challenge · mars 2021</p>
+    <!-- ========== ENTREPRENDRE ========== -->
+    <section class="sect fond-noir trame sur-sombre" aria-labelledby="titre-entrep">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <div class="wrap">
+        <div class="rev" style="max-width:56rem">
+          <p class="kicker">Entreprendre</p>
+          <h2 id="titre-entrep">Des espaces pensés<br>pour ceux qui les habitent</h2>
+        </div>
+        <div class="duo">
+          <blockquote class="citation rev">
+            <p>La femme constitue un maillon très important de la société.
+            Elle est multitâche, dans la mesure où elle parvient à gérer
+            plusieurs responsabilités en même temps.</p>
+            <footer>Magazine Challenge · mars 2021</footer>
+          </blockquote>
+          <div class="rev rev-d1">
+            <p>À la tête de Mobilia Office, l'enseigne du Groupe Mobilia dédiée
+            à l'aménagement des espaces de travail, j'accompagne entreprises
+            et professions libérales dans la conception de lieux où l'on
+            travaille mieux.</p>
+            <p>Un métier exigeant, fait d'écoute, de choix justes et de
+            relations de confiance — un parcours que la presse économique
+            marocaine a salué dans sa série « 50 femmes qui comptent ».</p>
+            <a class="lien" href="entreprendre.html">Mon parcours d'entrepreneure <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LE LIVRE ========== -->
+    <section class="sect fond-bordeaux" aria-labelledby="titre-livre">
+      <div class="wrap">
+        <div class="duo">
+          <div class="livre-objet rev">
+            <svg class="filet" viewBox="0 0 180 26" aria-hidden="true"><path d="M2 20 C 60 4, 120 22, 178 6"/></svg>
+            <p class="titre-livre">Le Rein<br>du cœur</p>
+            <p class="auteur">Hasnaa Idrissi Kabbaj</p>
+            <p class="auteur" style="margin-top:.6rem; opacity:.75">Récit autobiographique · 2020</p>
+          </div>
+          <div class="rev rev-d1">
+            <p class="kicker">Mon livre</p>
+            <h2 id="titre-livre">Une histoire vraie.<br>La nôtre.</h2>
+            <p>Il y a des gestes qui changent deux vies à la fois. J'ai donné
+            un rein à mon frère — et de cette épreuve est né un livre.
+            <em>Le Rein du cœur</em> raconte ce chemin, ses doutes et sa
+            lumière, pour défaire les peurs qui entourent encore le don
+            d'organes au Maroc.</p>
+            <div class="hero-actions">
+              <a class="btn btn-bronze" href="livre.html">Découvrir le livre <span class="fleche" aria-hidden="true">→</span></a>
+              <a class="btn btn-clair" href="contact.html">Se le procurer</a>
             </div>
-            <a class="media-link" href="https://archive.challenge.ma/50-femmes-qui-comptent-hasnaa-idrissi-kabbaj-directrice-generale-de-mobilia-triangle-dor-178091/"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Lire le portrait dans le magazine Challenge (nouvel onglet)">Lire →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MÉDIAS ========== -->
+    <section class="sect" aria-labelledby="titre-medias">
+      <span class="sec-num" aria-hidden="true">03</span>
+      <div class="wrap">
+        <div class="duo" style="align-items:end; margin-bottom:1rem">
+          <div class="rev">
+            <p class="kicker">Médias &amp; prises de parole</p>
+            <h2 id="titre-medias" style="margin-bottom:0">La presse en parle</h2>
+          </div>
+          <div class="rev rev-d1" style="justify-self:end">
+            <a class="lien" href="medias.html">Tous les médias <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <ul class="presse">
+          <li class="presse-item rev">
+            <a href="https://franceafric.com/article/cv-c-est-vous-episode-93-hasnaa-idrissi-kabbaj-une-entrepreneuse-inspirante" target="_blank" rel="noopener noreferrer">
+              <span class="presse-idx">01</span>
+              <span>
+                <span class="presse-type">Vidéo · Interview</span>
+                <h3>« CV, c'est vous ! » — Épisode 93</h3>
+                <p class="presse-meta">Concept de La Vie éco, relayé par FranceAfric · juin 2026</p>
+              </span>
+              <span class="presse-fleche" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="presse-item rev">
+            <a href="https://www.lodj.ma/Rencontre-autour-du-livre-de-Mme-Hasnaa-Idrissi-Kabbaj-LE-REIN-DU-COEUR_a112337.html" target="_blank" rel="noopener noreferrer">
+              <span class="presse-idx">02</span>
+              <span>
+                <span class="presse-type">Rencontre-débat</span>
+                <h3>Autour du « Rein du cœur »</h3>
+                <p class="presse-meta">Le Féminin Pluriel, annoncé par L'ODJ · 31 octobre 2024</p>
+              </span>
+              <span class="presse-fleche" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="presse-item rev">
+            <a href="https://archive.challenge.ma/50-femmes-qui-comptent-hasnaa-idrissi-kabbaj-directrice-generale-de-mobilia-triangle-dor-178091/" target="_blank" rel="noopener noreferrer">
+              <span class="presse-idx">03</span>
+              <span>
+                <span class="presse-type">Presse · Portrait</span>
+                <h3>« 50 femmes qui comptent »</h3>
+                <p class="presse-meta">Magazine Challenge · mars 2021</p>
+              </span>
+              <span class="presse-fleche" aria-hidden="true">→</span>
+            </a>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ 6. ENGAGEMENTS ============ -->
-    <section class="section engagements" id="engagements" aria-labelledby="engagements-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">Engagements</p>
-          <h2 id="engagements-title">Donner, au sens propre</h2>
-        </header>
-
-        <div class="engagement-main reveal">
-          <h3>Sensibilisation au don d'organes</h3>
-          <p>Le don d'organes ne fait pas encore partie de la culture commune au
-          Maroc : si la loi l'autorise depuis 1999, les mentalités résistent,
-          souvent par manque d'information. À travers mon livre, mes témoignages
-          et les rencontres publiques auxquelles je participe, je m'attache à
-          rendre ce sujet familier — pour que donner un rein, ou accepter le don
-          après sa mort, cesse d'être un inconnu qui fait peur.</p>
-          <p>Parce qu'il n'y a pas de donneur sans receveur, chaque témoignage
-          compte : celui de celles et ceux qui donnent, et celui de celles et
-          ceux qui reçoivent.</p>
-        </div>
-
-        <div class="engagement-side reveal">
-          <h3>Transmission</h3>
-          <p>Partager un parcours entrepreneurial — ses réussites comme ses
-          difficultés — pour encourager les jeunes générations, et en particulier
-          les femmes, à oser entreprendre.</p>
-          <p class="fine-print">D'autres initiatives pourront être ajoutées ici
-          après validation.</p>
-        </div>
+    <!-- ========== INSTAGRAM ========== -->
+    <section class="sect fond-beige" aria-labelledby="titre-insta">
+      <div class="wrap" style="text-align:center">
+        <p class="kicker rev" style="justify-content:center">Au quotidien</p>
+        <h2 id="titre-insta" class="rev">L'actualité se vit aussi<br>sur Instagram</h2>
+        <p class="rev rev-d1" style="max-width:34rem; margin-inline:auto; color:var(--texte-doux)">
+        Coulisses de l'entrepreneuriat, rencontres autour du livre,
+        réflexions et moments de vie&nbsp;: le fil continue sur Instagram.</p>
+        <p class="rev rev-d1">
+          <a class="insta-handle" href="https://www.instagram.com/hasnaaidrissikabbaj/?hl=fr" target="_blank" rel="noopener noreferrer">@hasnaaidrissikabbaj</a>
+        </p>
       </div>
     </section>
 
-    <!-- ============ INSTAGRAM ============ -->
-    <section class="section instagram" aria-labelledby="insta-title">
-      <div class="container narrow center reveal">
-        <p class="section-kicker">Suivre l'actualité</p>
-        <h2 id="insta-title">Sur Instagram</h2>
-        <p class="section-intro">Moments de travail, rencontres et coulisses :
-        retrouvez l'actualité au quotidien sur Instagram.</p>
-
-        <!-- FLUX INSTAGRAM : intégrer un flux officiel (API ou widget validé)
-             une fois l'autorisation obtenue. Emplacements temporaires ci-dessous. -->
-        <div class="insta-grid" aria-hidden="true">
-          <div class="ph ph-square"><span>Publication<br>à intégrer</span></div>
-          <div class="ph ph-square"><span>Publication<br>à intégrer</span></div>
-          <div class="ph ph-square"><span>Publication<br>à intégrer</span></div>
-          <div class="ph ph-square"><span>Publication<br>à intégrer</span></div>
-        </div>
-
-        <a class="btn btn-primary" href="https://www.instagram.com/hasnaaidrissikabbaj/?hl=fr"
-           target="_blank" rel="noopener noreferrer">@hasnaaidrissikabbaj sur Instagram</a>
-      </div>
-    </section>
-
-    <!-- ============ 7. CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="contact-text reveal">
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Écrivez-moi</h2>
-          <p>Une collaboration, une interview, une invitation à une conférence
-          ou une rencontre autour du livre : ce formulaire est le moyen le plus
-          simple de me joindre.</p>
-          <ul class="contact-socials">
-            <li><a href="https://www.instagram.com/hasnaaidrissikabbaj/?hl=fr"
-                   target="_blank" rel="noopener noreferrer">Instagram — @hasnaaidrissikabbaj</a></li>
-            <!-- RÉSEAUX À CONFIRMER : ajouter LinkedIn ou autres uniquement
-                 si les profils officiels sont confirmés -->
-          </ul>
-          <!-- ADRESSE E-MAIL : à afficher ici uniquement si une adresse de contact
-               officielle est fournie -->
-        </div>
-
-        <!-- FORMULAIRE : l'envoi est prêt côté interface ; l'endpoint de réception
-             (service de formulaire ou adresse e-mail) reste à connecter.
-             Voir js/main.js → CONFIG_CONTACT -->
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <div class="field">
-            <label for="f-nom">Nom <span aria-hidden="true">*</span></label>
-            <input type="text" id="f-nom" name="nom" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="f-email">Adresse e-mail <span aria-hidden="true">*</span></label>
-            <input type="email" id="f-email" name="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="f-objet">Objet <span aria-hidden="true">*</span></label>
-            <select id="f-objet" name="objet" required>
-              <option value="" selected>Choisir un objet…</option>
-              <option value="collaboration">Collaboration</option>
-              <option value="interview">Interview / média</option>
-              <option value="invitation">Invitation / conférence</option>
-              <option value="livre">À propos du livre</option>
-              <option value="autre">Autre demande</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-message">Message <span aria-hidden="true">*</span></label>
-            <textarea id="f-message" name="message" rows="6" required></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Envoyer le message</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
+    <!-- ========== CTA FINAL ========== -->
+    <section class="sect fond-noir trame cta-final sur-sombre" aria-labelledby="titre-cta">
+      <div class="wrap">
+        <svg class="filet rev" viewBox="0 0 180 26" style="margin:0 auto 2rem" aria-hidden="true"><path d="M2 20 C 60 4, 120 22, 178 6"/></svg>
+        <h2 id="titre-cta" class="rev">Écrivons la suite,<br><em style="color:var(--bronze-clair)">ensemble.</em></h2>
+        <p class="lede rev rev-d1" style="color:var(--sur-noir)">Une collaboration, une interview,
+        une conférence ou un mot au sujet du livre&nbsp;: la porte est ouverte.</p>
+        <p class="rev rev-d2"><a class="btn btn-bronze" href="contact.html">Me contacter <span class="fleche" aria-hidden="true">→</span></a></p>
       </div>
     </section>
   </main>
 
-  <!-- ============ PIED DE PAGE ============ -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <svg class="brand-mark footer-mark" viewBox="0 0 120 44" role="img" aria-label="Monogramme HIK">
-        <text x="0" y="34" class="brand-letters">HIK</text>
-        <path class="brand-swoosh" d="M6 40 C 40 18, 78 26, 118 8" fill="none"/>
-      </svg>
-      <nav aria-label="Navigation de pied de page">
-        <ul class="footer-nav">
-          <li><a href="#parcours">Mon parcours</a></li>
-          <li><a href="#activites">Mes activités</a></li>
-          <li><a href="#livre">Mon livre</a></li>
-          <li><a href="#medias">Médias</a></li>
-          <li><a href="#contact">Contact</a></li>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <svg class="logo-pied" viewBox="0 0 240 92" role="img" aria-label="HIK — Hasnaa Idrissi Kabbaj">
+            <text x="0" y="52" class="logo-t" style="font-size:56px; fill:#f7f1e5">HIK</text>
+            <path class="logo-f" d="M4 66 C 70 34, 150 48, 236 20"/>
+            <text x="1" y="86" class="nom-complet">HASNAA IDRISSI KABBAJ</text>
+          </svg>
+          <p>Entrepreneure à Casablanca, auteure du « Rein du cœur »
+          et engagée pour la sensibilisation au don d'organes.</p>
+        </div>
+        <nav aria-label="Plan du site">
+          <p class="foot-titre">Le site</p>
+          <ul class="foot-nav">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="histoire.html">Mon histoire</a></li>
+            <li><a href="entreprendre.html">Entreprendre</a></li>
+            <li><a href="livre.html">Mon livre</a></li>
+            <li><a href="engagements.html">Engagements</a></li>
+            <li><a href="medias.html">Médias</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="foot-titre">Suivre &amp; contacter</p>
+          <ul class="foot-social">
+            <li><a href="https://www.instagram.com/hasnaaidrissikabbaj/?hl=fr" target="_blank" rel="noopener noreferrer">Instagram — @hasnaaidrissikabbaj</a></li>
+            <li><a href="contact.html">Formulaire de contact</a></li>
+            <li><a href="https://mobiliaoffice.ma/" target="_blank" rel="noopener noreferrer">Mobilia Office</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© <span class="js-annee">2026</span> Hasnaa Idrissi Kabbaj — Tous droits réservés.</p>
+        <p>Portrait : magazine Challenge, mars 2021.</p>
+        <ul class="foot-legal">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
-      </nav>
-      <p class="footer-copy">© <span id="annee">2026</span> Hasnaa Idrissi Kabbaj. Tous droits réservés.</p>
+      </div>
     </div>
   </footer>
 

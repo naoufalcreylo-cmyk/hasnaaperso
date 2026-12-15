@@ -1,120 +1,116 @@
-/* Hasnaa Idrissi Kabbaj — interactions du site */
+/* Hasnaa Idrissi Kabbaj — interactions du site (refonte) */
 (function () {
   "use strict";
 
-  /* ---------- En-tête : filet de séparation au défilement ---------- */
+  /* ---------- En-tête : état au défilement ---------- */
   var header = document.querySelector(".site-header");
   var majHeader = function () {
-    header.classList.toggle("scrolled", window.scrollY > 8);
+    header.classList.toggle("scrolled", window.scrollY > 24);
   };
   window.addEventListener("scroll", majHeader, { passive: true });
   majHeader();
 
-  /* ---------- Menu mobile ---------- */
-  var toggle = document.querySelector(".nav-toggle");
-  var navList = document.getElementById("nav-list");
+  /* ---------- Menu mobile plein écran ---------- */
+  var burger = document.querySelector(".burger");
+  var nav = document.querySelector(".nav");
 
-  toggle.addEventListener("click", function () {
-    var ouvert = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!ouvert));
-    navList.classList.toggle("open", !ouvert);
-  });
-
-  navList.addEventListener("click", function (e) {
-    if (e.target.closest("a")) {
-      toggle.setAttribute("aria-expanded", "false");
-      navList.classList.remove("open");
-    }
+  burger.addEventListener("click", function () {
+    var ouvert = burger.getAttribute("aria-expanded") === "true";
+    burger.setAttribute("aria-expanded", String(!ouvert));
+    burger.setAttribute("aria-label", ouvert ? "Ouvrir le menu" : "Fermer le menu");
+    nav.classList.toggle("open", !ouvert);
+    document.body.classList.toggle("nav-ouvert", !ouvert);
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && navList.classList.contains("open")) {
-      toggle.setAttribute("aria-expanded", "false");
-      navList.classList.remove("open");
-      toggle.focus();
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      burger.click();
+      burger.focus();
     }
   });
 
-  /* ---------- Animations d'apparition ---------- */
-  var elements = document.querySelectorAll(".reveal");
+  /* ---------- Lien de navigation actif ---------- */
+  var page = document.body.getAttribute("data-page");
+  if (page) {
+    var actif = document.querySelector('[data-nav="' + page + '"]');
+    if (actif) actif.setAttribute("aria-current", "page");
+  }
+
+  /* ---------- Apparitions au défilement ---------- */
+  var els = document.querySelectorAll(".rev");
   if ("IntersectionObserver" in window) {
-    var observateur = new IntersectionObserver(function (entrees) {
+    var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (entree) {
         if (entree.isIntersecting) {
           entree.target.classList.add("visible");
-          observateur.unobserve(entree.target);
+          io.unobserve(entree.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    elements.forEach(function (el) { observateur.observe(el); });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) { io.observe(el); });
   } else {
-    elements.forEach(function (el) { el.classList.add("visible"); });
+    els.forEach(function (el) { el.classList.add("visible"); });
   }
 
   /* ---------- Année du pied de page ---------- */
-  document.getElementById("annee").textContent = String(new Date().getFullYear());
+  document.querySelectorAll(".js-annee").forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
 
   /* ---------- Formulaire de contact ----------
-     À CONNECTER avant mise en ligne :
-     - option 1 : renseigner ENDPOINT avec l'URL d'un service de formulaire
-       (Formspree, Web3Forms, API maison…), les envois partiront en POST JSON ;
-     - option 2 : renseigner EMAIL_CONTACT avec l'adresse officielle,
-       le formulaire ouvrira le logiciel e-mail du visiteur (mailto). */
-  var CONFIG_CONTACT = {
-    ENDPOINT: "",
-    EMAIL_CONTACT: ""
-  };
+     IMPORTANT : aucune adresse e-mail officielle ni service de réception
+     n'est encore confirmé. Le formulaire NE SIMULE PAS d'envoi :
+     tant que ENDPOINT est vide, il prépare un message et oriente le
+     visiteur vers Instagram. Pour l'activer réellement, renseigner
+     ENDPOINT (URL d'un service type Formspree ou API maison). */
+  var CONFIG = { ENDPOINT: "" };
 
-  var form = document.getElementById("contact-form");
-  var statut = document.getElementById("form-status");
+  var form = document.getElementById("form-contact");
+  if (!form) return;
+  var statut = document.getElementById("form-statut");
 
-  var afficherStatut = function (message, type) {
+  var dire = function (message, type) {
     statut.textContent = message;
-    statut.className = "form-status " + type;
+    statut.className = "form-statut " + type;
   };
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
     if (!form.checkValidity()) {
-      afficherStatut("Merci de compléter tous les champs obligatoires (adresse e-mail valide incluse).", "erreur");
+      dire("Merci de compléter tous les champs obligatoires (avec une adresse e-mail valide).", "erreur");
       form.reportValidity();
       return;
     }
 
-    var donnees = {
-      nom: form.nom.value.trim(),
-      email: form.email.value.trim(),
-      objet: form.objet.value,
-      message: form.message.value.trim()
-    };
-
-    if (CONFIG_CONTACT.ENDPOINT) {
-      afficherStatut("Envoi en cours…", "ok");
-      fetch(CONFIG_CONTACT.ENDPOINT, {
+    if (CONFIG.ENDPOINT) {
+      var donnees = {
+        nom: form.nom.value.trim(),
+        email: form.email.value.trim(),
+        objet: form.objet.value,
+        message: form.message.value.trim()
+      };
+      dire("Envoi en cours…", "info");
+      fetch(CONFIG.ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(donnees)
-      }).then(function (reponse) {
-        if (reponse.ok) {
-          afficherStatut("Merci ! Votre message a bien été envoyé.", "ok");
+      }).then(function (r) {
+        if (r.ok) {
+          dire("Merci ! Votre message a bien été envoyé.", "info");
           form.reset();
         } else {
-          afficherStatut("L'envoi a échoué. Merci de réessayer dans un instant.", "erreur");
+          dire("L'envoi a échoué. Merci de réessayer dans un instant.", "erreur");
         }
       }).catch(function () {
-        afficherStatut("Connexion impossible. Merci de vérifier votre réseau puis de réessayer.", "erreur");
+        dire("Connexion impossible. Merci de vérifier votre réseau puis de réessayer.", "erreur");
       });
-    } else if (CONFIG_CONTACT.EMAIL_CONTACT) {
-      var sujet = encodeURIComponent("[" + donnees.objet + "] Message de " + donnees.nom);
-      var corps = encodeURIComponent(donnees.message + "\n\n— " + donnees.nom + " (" + donnees.email + ")");
-      window.location.href = "mailto:" + CONFIG_CONTACT.EMAIL_CONTACT + "?subject=" + sujet + "&body=" + corps;
     } else {
-      /* État provisoire : aucune adresse officielle n'est encore confirmée. */
-      afficherStatut(
-        "Le formulaire sera activé dès que l'adresse de contact officielle sera confirmée. " +
-        "En attendant, vous pouvez passer par Instagram (lien ci-contre).",
-        "ok"
+      /* Canal de réception pas encore configuré : pas de faux message de confirmation. */
+      dire(
+        "La messagerie du site est en cours d'activation. Pour une réponse rapide, " +
+        "écrivez directement à Hasnaa sur Instagram : @hasnaaidrissikabbaj.",
+        "info"
       );
     }
   });
