@@ -29,7 +29,7 @@ export default {
   nav: 'contact',
   title: 'Contact — écrire à Hasnaa Idrissi Kabbaj',
   description:
-    'Contacter Hasnaa Idrissi Kabbaj pour une interview, une rencontre autour du livre « Le Rein du cœur », une conférence ou une collaboration.',
+    'Contacter Hasnaa Idrissi Kabbaj pour une interview, une conférence, une rencontre autour du livre « Le Rein du cœur », un accompagnement thérapeutique, un projet d’aménagement ou une action solidaire.',
 
   body: (t, { config, preview }) => {
     const live = Boolean(config.formEndpoint);
@@ -54,24 +54,25 @@ export default {
       <ul class="reasons mt-2">
         <li><strong>Médias</strong><span>Interviews, podcasts, reportages, portraits.</span></li>
         <li><strong>Le livre</strong><span>Exemplaires, dédicaces, rencontres-lectures autour du <cite>Rein du cœur</cite>.</span></li>
-        <li><strong>Prises de parole</strong><span>Conférences, tables rondes, rencontres sur l’entrepreneuriat ou le don d’organes.</span></li>
-        <li><strong>Collaborations</strong><span>Projets communs et initiatives solidaires.</span></li>
+        <li><strong>Prises de parole</strong><span>Conférences, tables rondes, rencontres sur l’entrepreneuriat, le leadership ou le don d’organes.</span></li>
+        <li><strong>Accompagnement</strong><span>Une séance de thérapie au Centre Al Anouar, à Casablanca.</span></li>
+        <li><strong>Aménagement</strong><span>Un projet de décoration ou d’aménagement, pour une maison ou un bureau.</span></li>
+        <li><strong>Solidarité</strong><span>Actions humanitaires, soirées caritatives, partenariats associatifs.</span></li>
       </ul>
 
       <div class="mt-3">
       ${live
         ? form(config.formEndpoint, false)
         : `<div class="channel">
-        <p class="eyebrow">Canal officiel</p>
-        <h2 class="h2">Par message sur Instagram</h2>
-        <p>Le moyen le plus sûr de joindre Hasnaa est de lui écrire sur son compte officiel, ${ig.handle}.</p>
+        <p class="eyebrow">Écrire à Hasnaa</p>
+        ${config.contactEmail ? `<h2 class="h2">Par e-mail</h2>
+        <p><a class="channel__mail" href="mailto:${config.contactEmail}">${config.contactEmail}</a></p>` : ''}
         <ol>
           <li>Présentez-vous, ainsi que votre média ou votre structure.</li>
           <li>Précisez l’objet de votre demande et le format envisagé.</li>
           <li>Indiquez les dates et le lieu, s’il y en a.</li>
         </ol>
-        ${ext(ig.url, 'Écrire sur Instagram', 'btn btn--red')}
-        ${config.contactEmail ? `<p>Ou par e-mail&nbsp;: <a class="link" href="mailto:${config.contactEmail}">${config.contactEmail}</a></p>` : ''}
+        <p class="channel__actions">${config.contactEmail ? `<a class="btn btn--red" href="mailto:${config.contactEmail}">Envoyer un e-mail</a>` : ''} ${ext(ig.url, `Message sur Instagram, ${ig.handle}`, 'btn btn--line')}</p>
       </div>
       ${preview ? form(null, true) : ''}`}
       </div>

@@ -85,15 +85,77 @@ export const medias = [
   },
 ];
 
-// Repères datés et sourcés uniquement.
+// Le CV transmis par Hasnaa Idrissi Kabbaj (décembre 2026) est la source des
+// faits marqués `src: null` ; ils sont crédités « Parcours communiqué par Hasnaa ».
+export const CV = 'Parcours communiqué par Hasnaa Idrissi Kabbaj';
+
+// Repères datés. `home` : repris dans la frise de l'accueil.
 export const timeline = [
-  { year: '1996', title: 'Diplômée de HEM Business School', text: 'À Casablanca, après un baccalauréat et une scolarité dans le quartier Abdelmoumen.', src: sources.challenge, srcLabel: 'Challenge' },
-  { year: '2020', title: 'Publication du <cite>Rein du cœur</cite>', text: 'Une histoire vraie autour du don d’organes, autoéditée.', src: sources.lodj, srcLabel: 'L’ODJ' },
+  { year: '1992', title: 'Baccalauréat', text: 'Série sciences expérimentales, avec mention, à Casablanca.', src: null },
+  { year: '1996', title: 'Diplômée de HEM Business School', text: 'Un bachelor d’école de commerce, après quatre années d’études (1992-1996).', src: sources.challenge, srcLabel: 'Challenge', home: true },
+  { year: '1998', title: 'L’aventure Mobilia', text: 'Cofondatrice de Mobilia, dont elle dirige le marketing et la communication jusqu’en 2004&nbsp;: la marque se développe dans tout le Maroc, jusqu’à 32 showrooms.', src: null, home: true },
+  { year: '2004', title: 'One Shot et NafNaf Maroc', text: 'Elle fonde l’agence de communication One Shot et devient propriétaire de la master franchise NafNaf au Maroc.', src: null, home: true },
+  { year: '2012', title: 'Fondatrice de Mobilia Office', text: 'Le mobilier de bureau et l’aménagement des espaces de travail.', src: null, home: true },
+  { year: '2016', title: 'La thérapie', text: 'Elle devient psychothérapeute holistique et énergétique et commence une formation diplômante, achevée en 2020.', src: null, home: true },
+  { year: '2018', title: 'Mobilia Triangle d’Or', text: 'Elle fonde la marque, spécialisée dans le mobilier d’intérieur et d’extérieur et les projets clés en main.', src: null, home: true },
+  { year: '2020', title: 'Publication du <cite>Rein du cœur</cite>', text: 'Une histoire vraie de don d’organes, publiée à compte d’auteur. La même année, elle obtient son diplôme certifié de psychothérapie.', src: sources.lodj, srcLabel: 'L’ODJ', home: true },
   { year: '2021', title: '« 50 femmes qui comptent »', text: 'Portrait dans le dossier du 8 mars du magazine Challenge.', src: sources.challenge, srcLabel: 'Challenge' },
   { year: '2022', title: 'Nominée au Trophée Khmissa & Khmiss', text: 'Catégorie « Action humanitaire et sociale ». La même année, Medi1 l’invite dans « Femmes d’aujourd’hui ».', src: sources.khmissa, srcLabel: 'Le Matin' },
   { year: '2024', title: 'Rencontre autour du livre', text: 'Le 31 octobre, avec Le Féminin Pluriel, dans le cadre des Jeudis de la culture.', src: sources.lodj, srcLabel: 'L’ODJ' },
-  { year: '2026', title: '« CV, c’est vous ! », épisode 93', text: 'La Vie éco consacre un épisode à son parcours de cheffe d’entreprise.', src: sources.lavieeco, srcLabel: 'La Vie éco' },
+  { year: '2026', title: '« CV, c’est vous ! », épisode 93', text: 'La Vie éco consacre un épisode à son parcours de cheffe d’entreprise.', src: sources.lavieeco, srcLabel: 'La Vie éco', home: true },
 ];
+
+// Ses cinq casquettes, telles qu'elle les présente, reliées aux rubriques du site.
+export const roles = [
+  { label: 'Femme entrepreneure', href: '/entrepreneuriat', img: 'bureau' },
+  { label: 'Décoratrice d’intérieur et spécialiste de l’aménagement des espaces', href: '/decoration', img: 'boutique' },
+  { label: 'Psychothérapeute holistique et énergétique', href: '/therapie', img: 'lampe' },
+  { label: 'Auteure', href: '/mon-livre', img: null },
+  { label: 'Femme engagée dans des actions humanitaires et sociales', href: '/engagements', img: 'marche-verte' },
+];
+
+// Formations (CV).
+export const formations = [
+  { when: '2001 – 2025', what: 'Formations en décoration d’intérieur et aménagement d’espace' },
+  { when: '2016 – 2020', what: 'Diplôme certifié de psychothérapie holistique et énergétique' },
+  { when: '1992 – 1996', what: 'Bachelor, école de commerce — HEM Business School' },
+  { when: '1991 – 1992', what: 'Baccalauréat série sciences expérimentales, avec mention' },
+];
+
+// Langues (CV) : niveau sur 5.
+export const langues = [
+  { name: 'Arabe', level: 5 },
+  { name: 'Français', level: 5 },
+  { name: 'Anglais', level: 5 },
+  { name: 'Espagnol', level: 2 },
+];
+
+// Domaines de compétences et qualités (CV, formulations de Hasnaa).
+export const competences = [
+  'Entrepreneuriat et leadership',
+  'Stratégie et développement des entreprises',
+  'Management et formation des équipes',
+  'Marketing et communication',
+  'Décoration d’intérieur et aménagement des espaces',
+  'Achat et approvisionnement à l’international',
+  'Coaching et accompagnement thérapeutique',
+  'Psychothérapie holistique et énergétique',
+];
+export const qualites = [
+  'Résilience, leadership, persévérance',
+  'Esprit de challenge, honnêteté et intégrité',
+  'Accompagnement et sens de la communication',
+  'Équilibre intérieur, intuition',
+  'Pleine conscience et ancrage spirituel',
+  'Transmission de valeurs et inspiration positive',
+];
+
+// Sa présentation, telle qu'elle l'a rédigée (CV, rubrique « About me »).
+export const presentation = {
+  passion: 'Passionnée par la décoration intérieure, l’aménagement de l’espace et le capital humain, j’ai développé une expertise en stratégie d’organisation et gestion d’équipes.',
+  challenges: 'Ma vie a été une succession de challenges professionnels dans différents domaines faisant de moi une manager qui cherchait toujours à me dépasser.',
+  sens: 'Aujourd’hui, c’est avec une vision différente sur le monde que je m’engage à redonner le sourire aux personnes qui croisent mon chemin. En tant que psychothérapeute holistique et bioénergétique, j’exerce actuellement de manière à donner plus de sens à ma vie en accompagnant les autres.',
+};
 
 // Sélection de publications Instagram (@hasnaaidrissikabbaj), relevée le 15 décembre 2026.
 // Sélection maintenue à la main : elle ne se met PAS à jour automatiquement.

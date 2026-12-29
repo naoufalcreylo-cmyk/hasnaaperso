@@ -7,20 +7,71 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/histoire.html", "destination": "/mon-histoire", "permanent": true },
-    { "source": "/livre.html", "destination": "/mon-livre", "permanent": true },
-    { "source": "/entreprendre.html", "destination": "/entreprendre", "permanent": true },
-    { "source": "/engagements.html", "destination": "/engagements", "permanent": true },
-    { "source": "/medias.html", "destination": "/medias", "permanent": true },
-    { "source": "/actualites.html", "destination": "/actualites", "permanent": true },
-    { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/mentions-legales.html", "destination": "/mentions-legales", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/histoire.html",
+      "destination": "/mon-histoire",
+      "permanent": true
+    },
+    {
+      "source": "/livre.html",
+      "destination": "/mon-livre",
+      "permanent": true
+    },
+    {
+      "source": "/entreprendre.html",
+      "destination": "/entrepreneuriat",
+      "permanent": true
+    },
+    {
+      "source": "/engagements.html",
+      "destination": "/engagements",
+      "permanent": true
+    },
+    {
+      "source": "/medias.html",
+      "destination": "/medias",
+      "permanent": true
+    },
+    {
+      "source": "/actualites.html",
+      "destination": "/medias#actualites",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/mentions-legales.html",
+      "destination": "/mentions-legales",
+      "permanent": true
+    },
+    {
+      "source": "/entreprendre",
+      "destination": "/entrepreneuriat",
+      "permanent": true
+    },
+    {
+      "source": "/actualites",
+      "destination": "/medias#actualites",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/assets/(img|fonts)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

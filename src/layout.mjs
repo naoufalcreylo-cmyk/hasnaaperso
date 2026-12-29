@@ -54,7 +54,7 @@ export function layout({ page, body, config, t, year, preview }) {
     .filter((n) => n.key !== 'accueil' && n.key !== 'contact')
     .map((n) => `<li><a href="${n.href}"${cur(n)}>${n.label}</a></li>`)
     .join('');
-  const panelItems = t.nav.map((n) => `<li><a href="${n.href}"${cur(n)}>${n.label}</a></li>`).join('');
+  const panelItems = t.nav.map((n, i) => `<li><a href="${n.href}"${cur(n)}><span class="menu-panel__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${n.full}</a></li>`).join('');
   const contactCurrent = page.nav === 'contact' ? ' aria-current="page"' : '';
   const socials = config.socials.map((s) => `<li>${ext(s.url, `${s.label} <span class="site-footer__handle">${s.handle}</span>`, 'site-footer__link')}</li>`).join('');
 
@@ -125,7 +125,7 @@ ${body}
     <div class="site-footer__grid">
       <nav class="site-footer__col" aria-label="${t.footer.pages}">
         <h2 class="site-footer__title">${t.footer.pages}</h2>
-        <ul>${t.nav.map((n) => `<li><a class="site-footer__link" href="${n.href}">${n.label}</a></li>`).join('')}</ul>
+        <ul>${t.nav.map((n) => `<li><a class="site-footer__link" href="${n.href}">${n.full}</a></li>`).join('')}</ul>
       </nav>
       <div class="site-footer__col">
         <h2 class="site-footer__title">${t.footer.follow}</h2>

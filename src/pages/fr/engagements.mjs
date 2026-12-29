@@ -1,26 +1,44 @@
 import { ext, continueTo } from '../../layout.mjs';
-import { sources } from '../../data.mjs';
+import { sources, CV } from '../../data.mjs';
 
 export default {
   path: '/engagements',
   nav: 'engagements',
-  title: 'Engagements — Hasnaa Idrissi Kabbaj et le don d’organes au Maroc',
+  title: 'Engagements & solidarité — Hasnaa Idrissi Kabbaj',
   description:
-    'Par son livre et des rencontres publiques, Hasnaa Idrissi Kabbaj contribue à faire connaître le don d’organes au Maroc. Repères, questions fréquentes et sources officielles.',
+    'Présidente fondatrice du Rotary Club Casablanca Les Lilas, marraine d’associations, caravanes médicales, soirées caritatives, chorale andalouse à vocation caritative : les engagements de Hasnaa Idrissi Kabbaj, et le don d’organes au Maroc.',
 
   body: (t) => `
 <section class="opening opening--quiet" aria-labelledby="page-title">
   <div class="wrap">
-    <p class="eyebrow">Engagements</p>
-    <h1 class="display" id="page-title">Parler du don d’organes, <em>simplement</em></h1>
-    <p class="lede">Depuis la publication du <cite>Rein du cœur</cite>, le don d’organes tient une place centrale dans ses prises de parole publiques.</p>
+    <p class="eyebrow">Engagements &amp; solidarité</p>
+    <h1 class="display" id="page-title">Être utile, <em>ensemble</em></h1>
+    <p class="lede">Présidente fondatrice d’un club Rotary, marraine d’associations, organisatrice d’actions humanitaires et culturelles&nbsp;: une part de sa vie est consacrée aux autres.</p>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top:0" aria-labelledby="h-rotary">
+  <div class="wrap">
+    <article class="rotary">
+      <p class="rotary__kicker">Présidente fondatrice</p>
+      <h2 class="rotary__name" id="h-rotary">Rotary Club <em>Casablanca Les Lilas</em></h2>
+    </article>
+    <ul class="spaces spaces--light mt-3">
+      <li><h3 class="spaces__t">Actions humanitaires et sociales</h3><p>Caravanes médicales, circoncisions, dons alimentaires.</p></li>
+      <li><h3 class="spaces__t">Culture et générosité</h3><p>Conférences culturelles et soirées caritatives.</p></li>
+      <li><h3 class="spaces__t">Marraine d’associations</h3><p>Notamment Les Bonnes Œuvres du Cœur, l’orphelinat Dar Atfal et le Centre Idmaj.</p></li>
+      <li><h3 class="spaces__t">Une chorale caritative</h3><p>Elle a fondé une chorale de musique andalouse et tarab, à vocation caritative.</p></li>
+      <li><h3 class="spaces__t">Pour les femmes</h3><p>Des événements consacrés aux femmes, autour de la spiritualité, de la culture et du bien-être.</p></li>
+    </ul>
+    <p class="source">Source&nbsp;: ${CV}.</p>
   </div>
 </section>
 
 <section class="section bg-cream" aria-labelledby="h-story">
   <div class="wrap cause__grid">
     <div class="prose">
-      <h2 class="h2 reveal" id="h-story">Une histoire personnelle, <em>une question collective</em></h2>
+      <p class="eyebrow">Le don d’organes</p>
+      <h2 class="h2 mt-1 reveal" id="h-story">Une histoire personnelle, <em>une question collective</em></h2>
       <p class="mt-2">Avec <cite>Le Rein du cœur</cite>, Hasnaa Idrissi Kabbaj a raconté une histoire vraie de don de rein. Le livre est devenu une porte d’entrée vers un sujet plus large&nbsp;: la place du don d’organes dans la société marocaine.</p>
       <p>Le 31 octobre 2024, la rencontre organisée autour du livre par Le Féminin Pluriel devait réunir trois regards&nbsp;: médical, avec une néphrologue&nbsp;; religieux, avec une docteure en études islamiques&nbsp;; humain, avec le témoignage d’un greffé.</p>
       <p class="mt-2"><a class="link--arrow" href="/mon-livre">Le livre et ses rencontres</a></p>
@@ -62,13 +80,13 @@ export default {
 <section class="section bg-blush section--tight" aria-labelledby="h-act">
   <div class="wrap cause__grid">
     <div>
-      <h2 class="h3" id="h-act">Organiser une rencontre sur le sujet</h2>
-      <p class="mt-1 prose">Écoles, associations, entreprises, médias&nbsp;: pour inviter Hasnaa à parler du livre et du don d’organes, écrivez-lui en précisant le public, le lieu et la date envisagés.</p>
+      <h2 class="h3" id="h-act">Une action, une rencontre, un partenariat</h2>
+      <p class="mt-1 prose">Associations, écoles, entreprises, médias&nbsp;: pour inviter Hasnaa à parler du don d’organes ou pour proposer une action solidaire, écrivez-lui en précisant le public, le lieu et la date envisagés.</p>
     </div>
     <div style="align-self:end"><a class="btn btn--red" href="/contact">Proposer une rencontre</a></div>
   </div>
 </section>
 
-${continueTo(t, { href: '/medias', label: 'Médias', text: 'Interviews, podcast, portraits et vidéos.' })}
+${continueTo(t, { href: '/medias', label: 'Médias & actualités', text: 'Télévision, radio, presse, et ses dernières publications.' })}
 `,
 };

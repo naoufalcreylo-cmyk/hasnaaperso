@@ -16,7 +16,10 @@ export default {
   formEndpoint: null,
 
   // Adresse e-mail publique, uniquement si elle est fournie par Hasnaa.
-  contactEmail: null,
+  contactEmail: 'hasnaaidrissikabbaj@gmail.com',
+
+  // Téléphone : non publié tant que Hasnaa n'a pas confirmé vouloir l'afficher.
+  contactPhone: null,
 
   // Logo. Déposer le fichier fourni dans src/assets/logo/ puis indiquer son nom.
   // Tant que ces valeurs sont nulles, le site affiche un monogramme typographique.

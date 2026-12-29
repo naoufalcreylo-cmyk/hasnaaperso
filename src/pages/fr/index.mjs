@@ -1,15 +1,22 @@
 import { picture, ext, igTile } from '../../layout.mjs';
-import { medias, timeline, sources, igById, igProfile } from '../../data.mjs';
+import { medias, timeline, sources, igById, igProfile, roles } from '../../data.mjs';
 
 const IMG = '/assets/img/';
+const facetLines = [
+  'Mobilia, One Shot, NafNaf Maroc, Mobilia Office, Mobilia Triangle d’Or.',
+  'Des bureaux aux maisons, de la modélisation 3D à la livraison.',
+  'La thérapie brève, au Centre Al Anouar, à Casablanca.',
+  '<cite>Le Rein du cœur</cite>, une histoire vraie de don d’organes.',
+  'Présidente fondatrice du Rotary Club Casablanca Les Lilas, marraine d’associations.',
+];
 const chip = (name, w) => `<span class="chip"><img src="${IMG}${name}-${w}.jpg" alt="" width="${w}" height="${w}" loading="lazy" decoding="async"></span>`;
 
 export default {
   path: '/',
   nav: 'accueil',
-  title: 'Hasnaa Idrissi Kabbaj — cheffe d’entreprise, psychothérapeute, auteure du « Rein du cœur »',
+  title: 'Hasnaa Idrissi Kabbaj — entrepreneure, décoratrice d’intérieur, psychothérapeute et auteure',
   description:
-    'Le site de Hasnaa Idrissi Kabbaj : fondatrice de Mobilia Office et Mobilia Home à Casablanca, psychothérapeute de formation, auteure du « Rein du cœur », récit d’une histoire vraie de don de rein.',
+    'Le site de Hasnaa Idrissi Kabbaj, à Casablanca : fondatrice de Mobilia Office et de Mobilia Triangle d’Or, décoratrice d’intérieur, psychothérapeute holistique et énergétique, auteure du « Rein du cœur » et présidente fondatrice du Rotary Club Casablanca Les Lilas.',
   preload: '<link rel="preload" as="image" href="/assets/img/caftan-800.webp" type="image/webp" fetchpriority="high">',
   jsonld: {
     '@context': 'https://schema.org',
@@ -17,7 +24,8 @@ export default {
     name: 'Hasnaa Idrissi Kabbaj',
     url: 'https://hasnaaperso.vercel.app/',
     image: 'https://hasnaaperso.vercel.app/assets/img/og-hasnaa.jpg',
-    jobTitle: 'Cheffe d’entreprise',
+    jobTitle: ['Entrepreneure', 'Décoratrice d’intérieur', 'Psychothérapeute holistique et énergétique', 'Auteure'],
+    knowsLanguage: ['ar', 'fr', 'en', 'es'],
     alumniOf: 'HEM Business School',
     homeLocation: { '@type': 'Place', name: 'Casablanca, Maroc' },
     sameAs: ['https://www.instagram.com/hasnaaidrissikabbaj/', 'https://www.threads.com/@hasnaaidrissikabbaj'],
@@ -34,7 +42,7 @@ export default {
   <div class="wrap hero__grid">
     <div class="hero__text">
       <h1 class="display hero__name" id="page-title"><span>Hasnaa</span><span class="hero__line2">Idrissi Kabbaj</span></h1>
-      <p class="lede hero__lede">Elle aménage <a href="/entreprendre">bureaux et maisons</a> à Casablanca, a étudié cinq ans la psychothérapie et a raconté dans <a href="/mon-livre"><cite>Le Rein du cœur</cite></a> une histoire vraie de don de rein.</p>
+      <p class="lede hero__lede">Entrepreneure depuis 1998, elle aménage <a href="/decoration">bureaux et maisons</a> à Casablanca, accompagne en <a href="/therapie">psychothérapie holistique et énergétique</a> et a raconté dans <a href="/mon-livre"><cite>Le Rein du cœur</cite></a> une histoire vraie de don d’organes.</p>
       <div class="hero__actions">
         <a class="btn btn--red" href="/contact">Écrire à Hasnaa</a>
         <a class="link--arrow" href="/mon-histoire">Lire son histoire</a>
@@ -55,8 +63,24 @@ export default {
 
 <section class="weave" aria-label="En une phrase">
   <div class="wrap">
-    <p class="weave__text reveal">Elle a créé <a href="/entreprendre">ses entreprises ${chip('boutique', 540)}</a> l’une après l’autre, des ordinateurs portables jusqu’à l’ameublement. Elle a étudié <a href="/mon-histoire#humain">l’humain ${chip('lampe', 540)}</a>, raconté <a href="/mon-livre">un don de rein <span class="chip chip--book" aria-hidden="true">le livre</span></a>, et parle aujourd’hui <a href="/medias#binatna">de priorités et de confiance en soi ${chip('binatna', 360)}</a>, en darija.</p>
-    <p class="weave__foot reveal">Casablanca · HEM Business School, promotion 1996 · Mobilia Office et Mobilia Home · BINATNA Talk</p>
+    <p class="weave__text reveal">Elle a bâti <a href="/entrepreneuriat">des marques ${chip('bureau', 540)}</a>, de Mobilia à Mobilia Triangle d’Or. Elle aménage <a href="/decoration">des espaces ${chip('boutique', 540)}</a>, accompagne <a href="/therapie">celles et ceux qui la consultent ${chip('lampe', 540)}</a>, a raconté <a href="/mon-livre">un don d’organes <span class="chip chip--book" aria-hidden="true">le livre</span></a>, et s’engage <a href="/engagements">auprès de plusieurs associations ${chip('marche-verte', 480)}</a>.</p>
+    <p class="weave__foot reveal">Casablanca · HEM Business School, 1996 · Mobilia Office · Mobilia Triangle d’Or · Centre Al Anouar · Rotary Club Casablanca Les Lilas</p>
+  </div>
+</section>
+
+<section class="facets" aria-labelledby="h-facets">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <h2 class="h2 reveal" id="h-facets">Cinq casquettes, <em>une même femme</em></h2>
+      <p class="muted facets__intro">C’est ainsi qu’elle se présente. Chacune a sa rubrique.</p>
+    </div>
+    <ol class="facets__list">
+      ${roles.map((r, i) => `<li><a class="facet" href="${r.href}">
+        <span class="facet__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <span class="facet__text"><span class="facet__label">${r.label}</span><span class="facet__line">${facetLines[i]}</span></span>
+        ${r.img ? `<span class="facet__img" aria-hidden="true"><img src="${IMG}${r.img}-${r.img === 'marche-verte' ? 480 : 540}.jpg" alt="" width="540" height="540" loading="lazy" decoding="async"></span>` : '<span class="facet__img facet__img--book" aria-hidden="true"><span>Le Rein</span><em>du cœur</em></span>'}
+      </a></li>`).join('')}
+    </ol>
   </div>
 </section>
 
@@ -90,7 +114,7 @@ export default {
       <a class="link--arrow" href="/mon-histoire">Toute son histoire</a>
     </div>
     <ol class="thread__list" tabindex="0" aria-label="Repères datés">
-      ${timeline.map((e) => `<li><p class="thread__year">${e.year}</p><h3 class="thread__title">${e.title}</h3><p class="thread__text">${e.text}</p></li>`).join('')}
+      ${timeline.filter((e) => e.home).map((e) => `<li><p class="thread__year">${e.year}</p><h3 class="thread__title">${e.title}</h3><p class="thread__text">${e.text}</p></li>`).join('')}
     </ol>
     <p class="thread__hint" aria-hidden="true">Faites défiler les repères →</p>
   </div>
@@ -102,24 +126,24 @@ export default {
       ${picture({ name: 'boutique', widths: [540, 1080], alt: shop.alt, sizes: '(min-width: 900px) 38vw, 92vw', ratio: [1080, 1344] })}
     </figure>
     <div class="on-dark">
-      <p class="eyebrow">Entreprendre</p>
+      <p class="eyebrow">Entrepreneuriat &amp; leadership</p>
       <h2 class="h2 mt-1 reveal" id="h-world">Du premier dessin à la <em>réalisation finale</em></h2>
       <blockquote class="says mt-2 reveal">
         <p>${shop.quote}</p>
         <footer>${ext(shop.url, `Instagram, ${shop.dateLabel}`, 'link')}</footer>
       </blockquote>
-      <p class="mt-3">Avant l’ameublement, il y a eu d’autres métiers. Le chemin, tel que l’a raconté la presse&nbsp;:</p>
-      <ol class="path" aria-label="Ses métiers successifs">
-        <li><span>Ordinateurs portables</span></li>
-        <li><span>Communication et événementiel</span></li>
-        <li><span>Prêt-à-porter</span></li>
-        <li><span>Ameublement et aménagement</span></li>
+      <p class="mt-3">Ses marques, dans l’ordre&nbsp;:</p>
+      <ol class="path" aria-label="Ses entreprises successives">
+        <li><span>Mobilia, 1998</span></li>
+        <li><span>One Shot et NafNaf Maroc, 2004</span></li>
+        <li><span>Mobilia Office, 2012</span></li>
+        <li><span>Mobilia Triangle d’Or, 2018</span></li>
       </ol>
       <ul class="world__houses">
         <li><strong>Mobilia Office</strong>${ext(sources.mobiliaOffice, 'Site officiel', 'link')}</li>
-        <li><strong>Mobilia Home</strong>${ext(sources.igMobiliaHome, 'Instagram', 'link')}</li>
+        <li><strong>Mobilia Triangle d’Or</strong>${ext(sources.igTriangle, 'Instagram', 'link')}</li>
       </ul>
-      <p class="world__actions"><a class="btn btn--paper" href="/entreprendre">Son parcours d’entrepreneure</a></p>
+      <p class="world__actions"><a class="btn btn--paper" href="/entrepreneuriat">Son parcours d’entrepreneure</a></p>
     </div>
   </div>
 </section>
@@ -130,7 +154,7 @@ export default {
     <h2 class="book__title mt-1" id="h-book"><span>Le Rein</span><em>du cœur</em></h2>
     <div class="book__grid on-dark">
       <div class="prose">
-        <p class="lede">Une histoire vraie de don de rein, mise en mots et publiée à compte d’auteur en 2020.</p>
+        <p class="lede">L’histoire d’un don d’organe au sein d’une famille, publiée à compte d’auteur en 2020.</p>
         <p class="mt-1">Au Maroc, le don d’organes est autorisé par la loi depuis 1999. Il reste pourtant peu présent dans les conversations. Le livre est devenu le point de départ de rencontres publiques sur le sujet.</p>
       </div>
       <div>
@@ -217,7 +241,7 @@ export default {
   <div class="wrap invite__grid">
     <h2 class="display" id="h-invite">Une interview, une rencontre, <em>une dédicace&nbsp;?</em></h2>
     <div>
-      <p>Médias, associations, entreprises, lecteurs&nbsp;: dites-lui ce que vous préparez, et quand.</p>
+      <p>Médias, associations, entreprises, lecteurs, personnes qui souhaitent être accompagnées&nbsp;: dites-lui ce que vous préparez, et quand.</p>
       <div class="invite__actions">
         <a class="btn btn--paper" href="/contact">Écrire à Hasnaa</a>
         ${ext(igProfile, 'Message sur Instagram', 'btn btn--line')}

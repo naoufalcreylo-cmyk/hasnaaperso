@@ -1,14 +1,14 @@
 import { picture, ext, continueTo } from '../../layout.mjs';
-import { timeline, igById } from '../../data.mjs';
+import { timeline, igById, formations, langues, CV } from '../../data.mjs';
 
 const circle = (name, w, alt) => picture({ name, widths: [w], alt, sizes: '88px', ratio: [1, 1] });
 
 export default {
   path: '/mon-histoire',
   nav: 'histoire',
-  title: 'Mon histoire — Hasnaa Idrissi Kabbaj, de Casablanca à l’écriture',
+  title: 'Mon histoire & mon parcours — Hasnaa Idrissi Kabbaj',
   description:
-    'Le parcours de Hasnaa Idrissi Kabbaj : Casablanca, HEM Business School en 1996, des entreprises dans des métiers très différents, cinq années d’études de psychothérapie, puis « Le Rein du cœur ».',
+    'Le parcours de Hasnaa Idrissi Kabbaj : Casablanca, HEM Business School, Mobilia dès 1998, One Shot et NafNaf Maroc, Mobilia Office, Mobilia Triangle d’Or, la psychothérapie, « Le Rein du cœur » et ses engagements. Formations et langues.',
   ogType: 'profile',
 
   body: (t) => {
@@ -18,9 +18,9 @@ export default {
 <section class="opening opening--story" aria-labelledby="page-title">
   <div class="wrap opening__grid">
     <div>
-      <p class="eyebrow">Portrait</p>
+      <p class="eyebrow">Mon histoire &amp; mon parcours</p>
       <h1 class="display" id="page-title">Mon <em>histoire</em></h1>
-      <p class="lede">Casablanca, une école de commerce, des entreprises dans des métiers que rien ne reliait, cinq années à étudier l’humain, puis un livre. Le fil d’une vie qui avance par chapitres.</p>
+      <p class="lede">Casablanca, une école de commerce, vingt ans d’aventure Mobilia, des marques à elle, la thérapie, un livre, des associations. Le fil d’une vie qui avance par chapitres.</p>
     </div>
     <figure>
       <div class="arch">
@@ -40,7 +40,9 @@ export default {
     <li><a href="#humain">Comprendre</a></li>
     <li><a href="#ecrire">Écrire</a></li>
     <li><a href="#racines">Racines</a></li>
+    <li><a href="#engager">S’engager</a></li>
     <li><a href="#transmettre">Transmettre</a></li>
+    <li><a href="#formation">Formation</a></li>
     <li><a href="#reperes">Repères</a></li>
   </ol>
 </nav>
@@ -51,7 +53,7 @@ export default {
       <p class="chapter__mark" aria-hidden="true">Casablanca</p>
       <div class="chapter__body prose">
         <h2 class="h3" id="h-casa">Une enfance dans le quartier Abdelmoumen</h2>
-        <p>Hasnaa Idrissi Kabbaj naît à Casablanca. Elle y fait sa scolarité primaire puis collégiale, dans le quartier Abdelmoumen, avant d’obtenir son baccalauréat. C’est encore à Casablanca qu’elle étudiera, puis qu’elle créera ses entreprises.</p>
+        <p>Hasnaa Idrissi Kabbaj naît à Casablanca. Elle y fait sa scolarité primaire puis collégiale, dans le quartier Abdelmoumen, et obtient en 1992 un baccalauréat série sciences expérimentales, avec mention. C’est encore à Casablanca qu’elle étudiera, puis qu’elle créera ses entreprises.</p>
       </div>
     </div>
   </section>
@@ -61,7 +63,7 @@ export default {
       <p class="chapter__mark" aria-hidden="true">1996</p>
       <div class="chapter__body prose">
         <h2 class="h3" id="h-form">Se former au commerce</h2>
-        <p class="pull">Diplômée de HEM Business School, en management et gestion des entreprises.</p>
+        <p class="pull">Un bachelor de HEM Business School, en management et gestion des entreprises (1992-1996).</p>
         <p>À la sortie de l’école, elle enchaîne plusieurs stages et fait ses premiers pas dans la vie professionnelle. Le magazine Challenge parlera plus tard d’une «&nbsp;succession de challenges professionnels&nbsp;».</p>
       </div>
     </div>
@@ -69,11 +71,11 @@ export default {
 
   <section class="chapter" id="oser" aria-labelledby="h-oser">
     <div class="wrap chapter__grid">
-      <p class="chapter__mark" aria-hidden="true">Oser</p>
+      <p class="chapter__mark" aria-hidden="true">1998</p>
       <div class="chapter__body prose">
-        <h2 class="h3" id="h-oser">Créer, puis recommencer</h2>
-        <p>Sa première entreprise, elle la crée avec son époux&nbsp;: une société de commercialisation d’ordinateurs portables. Suivent deux agences de communication et d’événementiel, puis une master franchise d’une enseigne de prêt-à-porter.</p>
-        <p>Trois métiers très différents, et chaque fois le même mouvement&nbsp;: lancer une activité.</p>
+        <h2 class="h3" id="h-oser">Construire une marque, puis les siennes</h2>
+        <p>En 1998, elle participe à la création de Mobilia, dont elle sera cofondatrice. Jusqu’en 2004, elle en dirige le marketing et la communication&nbsp;: l’enseigne se développe dans tout le Maroc, jusqu’à 32 showrooms.</p>
+        <p>En 2004, elle fonde l’agence de communication One Shot, où elle imagine le concept «&nbsp;Publiroul&nbsp;» d’affichage mobile, et devient propriétaire de la master franchise NafNaf au Maroc&nbsp;: un réseau de points de vente, des collections à acheter chaque saison, des défilés à l’international.</p>
       </div>
     </div>
   </section>
@@ -86,8 +88,8 @@ export default {
       <p class="chapter__mark" aria-hidden="true">Aménager</p>
       <div class="chapter__body prose on-dark">
         <h2 class="h3" id="h-amen">Les lieux de vie et de travail</h2>
-        <p>Elle crée ensuite Mobilia Office, spécialisée dans l’ameublement et l’aménagement du mobilier de maison et de bureau, dont elle prend la direction générale. Ses activités s’étendent aujourd’hui à la vente, à la distribution et à l’aménagement d’espaces résidentiels et professionnels, mais aussi de cafés, d’hôtels et de restaurants.</p>
-        <p class="mt-2"><a class="link--arrow" href="/entreprendre">Son parcours d’entrepreneure</a></p>
+        <p>En 2012, elle fonde Mobilia Office, consacrée au mobilier de bureau et à l’aménagement des espaces de travail. En 2018 suit Mobilia Triangle d’Or, pour le mobilier d’intérieur et d’extérieur et les projets clés en main. Depuis 2001, elle n’a jamais cessé de se former à la décoration d’intérieur.</p>
+        <p class="mt-2 links-row"><a class="link--arrow" href="/entrepreneuriat">Son parcours d’entrepreneure</a> <a class="link--arrow" href="/decoration">Décoration &amp; aménagement</a></p>
       </div>
     </div>
   </section>
@@ -97,8 +99,9 @@ export default {
       <p class="chapter__mark" aria-hidden="true">Comprendre</p>
       <div class="chapter__body prose">
         <h2 class="h3" id="h-hum">Étudier l’humain</h2>
-        <p class="pull">Cinq années d’études de psychothérapie.</p>
-        <p>Elle s’intéresse aussi aux approches holistiques et à la bioénergétique. Sur son compte Instagram, elle se présente aujourd’hui comme «&nbsp;psychothérapeute passionnée&nbsp;». En 2022, la radio Medi1 la décrit comme une femme «&nbsp;riche d’empathie et de conscience pour les autres&nbsp;».</p>
+        <p class="pull">Psychothérapeute holistique et énergétique depuis 2016.</p>
+        <p>Elle se forme de 2016 à 2020 et obtient un diplôme certifié de psychothérapie holistique et énergétique. Elle crée à Casablanca son cabinet de thérapie brève, le Centre Al Anouar. En 2022, la radio Medi1 la décrit comme une femme «&nbsp;riche d’empathie et de conscience pour les autres&nbsp;».</p>
+        <p class="mt-2"><a class="link--arrow" href="/therapie">Thérapie &amp; bien-être</a></p>
       </div>
       <figure class="chapter__figure">
         ${picture({ name: 'hasnaa-regard', widths: [360, 600], alt: 'Hasnaa Idrissi Kabbaj, portrait rapproché en chemisier blanc, souriante.', sizes: '(min-width: 900px) 22vw, 70vw', ratio: [600, 600], fallbackWidth: 600 })}
@@ -112,7 +115,7 @@ export default {
       <p class="chapter__mark" aria-hidden="true">Écrire</p>
       <div class="chapter__body prose on-dark">
         <h2 class="h3" id="h-ecr">Une histoire vraie de don de rein</h2>
-        <p>En 2020, elle publie à compte d’auteur <cite>Le Rein du cœur</cite>, le récit d’une histoire vraie de don de rein. Challenge y voit «&nbsp;un moment fort et émouvant&nbsp;» de son parcours.</p>
+        <p>En 2020, elle publie à compte d’auteur <cite>Le Rein du cœur</cite>, l’histoire vraie d’un don d’organe au sein d’une famille. Challenge y voit «&nbsp;un moment fort et émouvant&nbsp;» de son parcours.</p>
         <p class="mt-2"><a class="link--arrow" href="/mon-livre">Découvrir le livre</a></p>
       </div>
     </div>
@@ -138,17 +141,46 @@ export default {
     </div>
   </section>
 
+  <section class="chapter" id="engager" aria-labelledby="h-eng">
+    <div class="wrap chapter__grid">
+      <p class="chapter__mark" aria-hidden="true">S’engager</p>
+      <div class="chapter__body prose">
+        <h2 class="h3" id="h-eng">Agir pour les autres</h2>
+        <p>Présidente fondatrice du Rotary Club Casablanca Les Lilas, elle organise des caravanes médicales, des dons alimentaires, des conférences culturelles et des soirées caritatives. Elle est marraine de plusieurs associations et a fondé une chorale de musique andalouse et tarab à vocation caritative.</p>
+        <p class="mt-2"><a class="link--arrow" href="/engagements">Engagements &amp; solidarité</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="chapter" id="transmettre" aria-labelledby="h-tra">
     <div class="wrap chapter__grid">
       <p class="chapter__mark" aria-hidden="true">Transmettre</p>
       <div class="chapter__body prose">
         <h2 class="h3" id="h-tra">Prendre la parole</h2>
-        <p>Portraits dans la presse, podcast, rencontres autour du livre, série vidéo, et aujourd’hui ses vidéos BINATNA Talk en darija&nbsp;: sa parole circule. En 2026, La Vie éco rapporte qu’elle envisage de se lancer dans le journalisme pour partager son expérience d’entrepreneure avec un public plus large.</p>
+        <p>Télévision, radio, presse nationale et internationale, podcast, rencontres autour du livre, et aujourd’hui ses vidéos BINATNA Talk en darija&nbsp;: sa parole circule. En 2026, La Vie éco rapporte qu’elle envisage de se lancer dans le journalisme pour partager son expérience d’entrepreneure avec un public plus large.</p>
         <p class="mt-2"><a class="link--arrow" href="/medias">Ses interviews et ses vidéos</a></p>
       </div>
     </div>
   </section>
 </article>
+
+<section class="section" id="formation" aria-labelledby="h-formation">
+  <div class="wrap cv">
+    <div>
+      <h2 class="h2 reveal" id="h-formation">Formation</h2>
+      <ol class="cv__list mt-2">
+        ${formations.map((f) => `<li><span class="cv__when">${f.when}</span><span>${f.what}</span></li>`).join('')}
+      </ol>
+    </div>
+    <div>
+      <h2 class="h2 reveal" id="h-langues">Langues</h2>
+      <ul class="langs mt-2" aria-labelledby="h-langues">
+        ${langues.map((l) => `<li><span>${l.name}</span><span class="langs__dots" role="img" aria-label="Niveau ${l.level} sur 5">${'<i class="on"></i>'.repeat(l.level)}${'<i></i>'.repeat(5 - l.level)}</span></li>`).join('')}
+      </ul>
+    </div>
+  </div>
+  <p class="wrap source">Source&nbsp;: ${CV}.</p>
+</section>
 
 <section class="section bg-cream" id="reperes" aria-labelledby="h-rep">
   <div class="wrap">
@@ -160,7 +192,7 @@ export default {
         <p class="frise__year">${e.year}</p>
         <h3 class="frise__title">${e.title}</h3>
         <p>${e.text}</p>
-        <p class="frise__src">${ext(e.src, e.srcLabel, 'link')}</p>
+        <p class="frise__src">${e.src ? ext(e.src, e.srcLabel, 'link') : CV}</p>
       </li>`
         )
         .join('')}
@@ -168,7 +200,7 @@ export default {
   </div>
 </section>
 
-${continueTo(t, { href: '/entreprendre', label: 'Entreprendre', text: 'Des ordinateurs portables aux showrooms d’ameublement.' })}
+${continueTo(t, { href: '/entrepreneuriat', label: 'Entrepreneuriat & leadership', text: 'Mobilia, One Shot, NafNaf Maroc, Mobilia Office, Mobilia Triangle d’Or.' })}
 `;
   },
 };

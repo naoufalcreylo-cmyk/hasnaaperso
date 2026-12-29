@@ -15,7 +15,9 @@ npm start            # construit l'aperçu de travail puis sert http://localhost
 
 ## Routes
 
-`/` · `/mon-histoire` · `/entreprendre` · `/mon-livre` · `/engagements` · `/medias` · `/actualites` · `/contact` · `/mentions-legales` (+ `404.html`).
+`/` · `/mon-histoire` · `/entrepreneuriat` · `/decoration` · `/therapie` · `/mon-livre` · `/engagements` · `/medias` (avec les actualités, ancre `#actualites`) · `/contact` · `/mentions-legales` (+ `404.html`). Les anciennes adresses `/entreprendre` et `/actualites` redirigent (vercel.json).
+
+Les faits issus du CV transmis par Hasnaa (décembre 2026) sont regroupés dans `src/data.mjs` (`timeline`, `formations`, `langues`, `competences`, `qualites`, `presentation`) et crédités « Parcours communiqué par Hasnaa Idrissi Kabbaj ».
 Les anciennes adresses en `.html` sont redirigées (301) vers les nouvelles.
 
 ## Mettre à jour
