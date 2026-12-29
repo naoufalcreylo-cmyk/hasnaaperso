@@ -105,6 +105,36 @@ export const timeline = [
   { year: '2026', title: '« CV, c’est vous ! », épisode 93', text: 'La Vie éco consacre un épisode à son parcours de cheffe d’entreprise.', src: sources.lavieeco, srcLabel: 'La Vie éco', home: true },
 ];
 
+// « Les dates clés de mon parcours » : récit à la première personne, rédigé et transmis par Hasnaa
+// (décembre 2026). Dates personnelles confirmées par elle : mariage 1994, naissances 1996, 2002-2003 et 2018.
+// Restent sans date, donc absents : don de rein, création du Rotary Club Les Lilas, premiers engagements
+// associatifs, épreuves, naissance de la passion pour la décoration.
+export const RECIT = 'Récit de Hasnaa Idrissi Kabbaj';
+export const parcoursIntro = 'Une femme, plusieurs passions, plusieurs vies, mais une même volonté&nbsp;: entreprendre, créer, transmettre et donner du sens à chaque chapitre de son histoire.';
+export const parcours = [
+  { year: '1994', kind: 'Vie de famille', title: 'Le début d’une aventure à deux', paras: [
+    'Je me marie alors que je poursuis encore mes études supérieures. C’est le début d’un nouveau chapitre de ma vie, celui de la construction d’un foyer, des projets à deux et des responsabilités partagées.',
+    'Cette aventure familiale devient l’un des piliers de mon équilibre. Au fil des années, je construis mon parcours de femme, d’épouse, de maman et d’entrepreneure, avec la conviction que l’épanouissement personnel et professionnel peuvent se conjuguer.' ] },
+  { year: '1996', kind: 'Vie de famille · Parcours', title: 'Deux bonheurs, un nouveau départ', paras: [
+    'Une année doublement symbolique&nbsp;: l’obtention de mon diplôme de HEM Business School et la naissance de ma première fille. Je découvre la maternité au moment même où s’ouvrent les portes de ma vie professionnelle. Deux nouveaux rôles, deux belles responsabilités et tant de rêves à réaliser.' ] },
+  { year: '1998', kind: 'Parcours', title: 'Mes premiers pas dans l’entrepreneuriat', paras: [
+    'Je cofonde Mobilia, une aventure entrepreneuriale qui marque un tournant dans ma vie. À travers le marketing, la communication et le développement de l’enseigne jusqu’à 32 showrooms, je découvre les exigences du monde de l’entreprise et le plaisir de construire une marque.' ] },
+  { year: '2002 – 2003', kind: 'Vie de famille', title: 'Une famille qui s’agrandit', paras: [
+    'Deux nouvelles naissances viennent enrichir ma vie. Entre maternité et entrepreneuriat, j’apprends à jongler avec les responsabilités, à gérer mes priorités et à trouver mon équilibre. Des années intenses, faites d’apprentissages, de défis et de bonheurs.' ] },
+  { year: '2004', kind: 'Parcours', title: 'Oser de nouveaux horizons', paras: [
+    'Je me lance dans deux nouvelles aventures&nbsp;: One Shot, une agence de communication, et NafNaf Maroc, dans l’univers de la mode. Deux expériences différentes qui enrichissent ma vision de l’entrepreneuriat, de la créativité et du management.' ] },
+  { year: '2012', kind: 'Parcours', title: 'Donner une nouvelle dimension à mon métier', paras: [
+    'Je fonde Mobilia Office avec la volonté de repenser les espaces professionnels. Au-delà du mobilier, je souhaite créer des environnements de travail qui reflètent l’identité des entreprises et contribuent au bien-être de leurs collaborateurs.' ] },
+  { year: '2016', kind: 'Parcours', title: 'Se tourner vers l’humain', paras: [
+    'Mon parcours prend une nouvelle dimension avec la psychothérapie holistique et énergétique. J’entreprends un chemin de formation et de connaissance de soi, qui me permet d’explorer une autre forme d’accompagnement, centrée sur l’humain.' ] },
+  { year: '2018', kind: 'Vie de famille · Parcours', title: 'Un nouveau chapitre, personnel et professionnel', paras: [
+    'Vingt-deux ans après la naissance de ma première fille, je deviens maman pour la quatrième fois. Une nouvelle maternité, vécue avec davantage de maturité et d’expérience.',
+    'Cette même année, avec la création de Mobilia Triangle d’Or, je donne une nouvelle dimension à ma passion pour la décoration et l’aménagement intérieur.',
+    'Une année qui illustre parfaitement la richesse de mes différentes casquettes de femme, de maman et d’entrepreneure.' ] },
+  { year: '2020', kind: 'Parcours', title: 'Transmettre, partager et donner du sens', paras: [
+    'Une année symbolique, marquée par l’obtention de mon diplôme de psychothérapie et la publication de mon livre <cite>Le Rein du cœur</cite>. À travers mon histoire personnelle, je souhaite sensibiliser au don d’organes et transmettre un message d’amour, de solidarité et d’espoir.' ] },
+];
+
 // Ses cinq casquettes, telles qu'elle les présente, reliées aux rubriques du site.
 export const roles = [
   { label: 'Femme entrepreneure', href: '/entrepreneuriat', img: 'bureau' },

@@ -717,3 +717,16 @@ body.menu-open { overflow: hidden; }
 
 .channel__mail { font: 400 clamp(1.15rem, 3.4vw, 1.8rem)/1.2 var(--serif); color: var(--red); overflow-wrap: anywhere; }
 .channel__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Dates clés : récit à la première personne */
+.lead-in { font: italic 300 clamp(1.15rem, 2vw, 1.45rem)/1.45 var(--serif); color: var(--brown); max-width: 46rem; }
+.frise--recit li { grid-template-columns: 1fr; }
+.frise--recit .frise__year { grid-row: auto; }
+.frise__year--range { line-height: 1.1; }
+.frise__body { display: grid; gap: 8px; max-width: 44rem; }
+.frise__kind { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.frise__note { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+@media (min-width: 900px) {
+  .frise--recit li { grid-template-columns: 200px 1fr; }
+  .frise__year--range { font-size: 1.9rem; }
+}

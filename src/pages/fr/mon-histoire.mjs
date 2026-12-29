@@ -1,5 +1,5 @@
 import { picture, ext, continueTo } from '../../layout.mjs';
-import { timeline, igById, formations, langues, CV } from '../../data.mjs';
+import { timeline, igById, formations, langues, CV, parcours, parcoursIntro, RECIT } from '../../data.mjs';
 
 const circle = (name, w, alt) => picture({ name, widths: [w], alt, sizes: '88px', ratio: [1, 1] });
 
@@ -43,7 +43,7 @@ export default {
     <li><a href="#engager">S’engager</a></li>
     <li><a href="#transmettre">Transmettre</a></li>
     <li><a href="#formation">Formation</a></li>
-    <li><a href="#reperes">Repères</a></li>
+    <li><a href="#reperes">Dates clés</a></li>
   </ol>
 </nav>
 
@@ -184,13 +184,32 @@ export default {
 
 <section class="section bg-cream" id="reperes" aria-labelledby="h-rep">
   <div class="wrap">
-    <h2 class="h2 reveal" id="h-rep">Repères</h2>
-    <ol class="frise mt-3">
+    <h2 class="h2 reveal" id="h-rep">Les dates clés de mon parcours</h2>
+    <p class="lead-in mt-2">${parcoursIntro}</p>
+    <ol class="frise frise--recit mt-3">
+      ${parcours
+        .map(
+          (e) => `<li>
+        <p class="frise__year${e.year.length > 4 ? ' frise__year--range' : ''}">${e.year}</p>
+        <div class="frise__body">
+          <p class="frise__kind">${e.kind}</p>
+          <h3 class="frise__title">${e.title}</h3>
+          ${e.paras.map((x) => `<p>${x}</p>`).join('')}
+        </div>
+      </li>`
+        )
+        .join('')}
+    </ol>
+    <p class="frise__note">${RECIT}.</p>
+
+    <h3 class="h3 mt-3" id="depuis">Depuis 2020</h3>
+    <ol class="frise mt-2">
       ${timeline
+        .filter((e) => Number(e.year) > 2020)
         .map(
           (e) => `<li>
         <p class="frise__year">${e.year}</p>
-        <h3 class="frise__title">${e.title}</h3>
+        <h4 class="frise__title">${e.title}</h4>
         <p>${e.text}</p>
         <p class="frise__src">${e.src ? ext(e.src, e.srcLabel, 'link') : CV}</p>
       </li>`
